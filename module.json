@@ -1,8 +1,8 @@
 {
   "id": "red-borg-ptbr",
-  "title": "Red Borg — Edição Brasileira (PT-BR)",
-  "description": "Adaptação completa, tradução e compêndios de Red Borg para o sistema Mörk Borg no Foundry VTT, incluindo classes revolucionárias, gerador de nomes, painel de andamento da revolução e identidade visual oficial.",
-  "version": "1.0.0",
+  "title": "Red Borg — Edição Brasileira (PT-BR) + Code Red: Uprising",
+  "description": "Adaptação completa, tradução e compêndios de Red Borg e do suplemento Code Red: Uprising para o sistema Mörk Borg no Foundry VTT, incluindo classes revolucionárias, itens modernos do séc. XXI, regras de hacking, gerador de nomes e identidade visual oficial.",
+  "version": "1.1.0",
   "compatibility": {
     "minimum": "12",
     "verified": "12"
@@ -10,7 +10,7 @@
   "authors": [
     {
       "name": "André Soares Nascimento",
-      "discord": "AdamBravo7900"
+      "url": "https://github.com/adambravo79"
     }
   ],
   "relationships": {
@@ -45,10 +45,7 @@
       "path": "packs/classes",
       "type": "Item",
       "system": "morkborg",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
+      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
     },
     {
       "name": "equipamentos",
@@ -56,10 +53,7 @@
       "path": "packs/equipamentos",
       "type": "Item",
       "system": "morkborg",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
+      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
     },
     {
       "name": "cantos-simbolos",
@@ -67,10 +61,7 @@
       "path": "packs/cantos-simbolos",
       "type": "Item",
       "system": "morkborg",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
+      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
     },
     {
       "name": "tabelas",
@@ -78,10 +69,7 @@
       "path": "packs/tabelas",
       "type": "RollTable",
       "system": "morkborg",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
+      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
     },
     {
       "name": "inimigos",
@@ -89,21 +77,15 @@
       "path": "packs/inimigos",
       "type": "Actor",
       "system": "morkborg",
-      "ownership": {
-        "PLAYER": "NONE",
-        "ASSISTANT": "OWNER"
-      }
+      "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
     },
     {
       "name": "regras",
-      "label": "Red Borg: Regras e Cenário",
+      "label": "Red Borg: Regras, Cenário e Hacking",
       "path": "packs/regras",
       "type": "JournalEntry",
       "system": "morkborg",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
+      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
     }
   ],
   "packFolders": [
@@ -120,5 +102,8 @@
         "regras"
       ]
     }
-  ]
+  ],
+  "url": "https://github.com/adambravo79/red-borg-ptbr",
+  "manifest": "https://raw.githubusercontent.com/adambravo79/red-borg-ptbr/main/module.json",
+  "download": "https://github.com/adambravo79/red-borg-ptbr/releases/latest/download/red-borg-ptbr.zip"
 }

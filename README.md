@@ -6,7 +6,7 @@ Módulo completo de tradução, adaptação visual e compêndios para jogar **Re
 
 ## Recursos Incluídos
 
-* **Identidade Visual Oficial:** Tema em vermelho, preto e creme com tipografia customizada (`Stardos Stencil`, `Snowstorm Kraft` e `Snowstorm`) e cabeçalho remodelado da ficha de personagem para leitura clara de nomes longos, atributos e recursos.
+* **Identidade Visual Oficial:** Tema em vermelho, preto e creme com tipografia customizada (`Stardos Stencil`, `Snowstorm Kraft` e `Snowstorm`) e cabeçalho remodelado da ficha de personagem para leitura clara de nomes longos, retrato, atributos e recursos.
 * **Gerador de Revolucionários (`Criar Revolucionário`):**
   * Integra automaticamente as classes revolucionárias do **Red Borg** e as 3 classes modernas do **Code Red: Uprising** (**Propagandista**, **Burocrata do Partido** e **Hacktivista**).
   * Vincula automaticamente as tabelas de **Proteções Modernas**, **Ferramentas Modernas**, **Sobrevivência Moderna** e **Itens de Luxo Modernos**.
@@ -28,27 +28,45 @@ Módulo completo de tradução, adaptação visual e compêndios para jogar **Re
 
 ## Instalação
 
-1. Instale o sistema **Mörk Borg** (`morkborg`) no Foundry VTT v12.
-2. Clone ou extraia este repositório dentro da pasta de módulos do Foundry:
-   ```bash
-   cd /caminho/para/FoundryData/Data/modules
-   git clone <URL-DO-SEU-REPOSITORIO> red-borg-ptbr
-   ```
+### Opção 1: Via URL do Manifesto (Recomendado)
 
-3. Reinicie o servidor do Foundry VTT para carregar os compêndios.
-4. No seu mundo, acesse **Configurações de Jogo → Gerenciar Módulos**, ative **Red Borg — Edição Brasileira (PT-BR) + Code Red: Uprising** e salve.
+1. Certifique-se de que o sistema **Mörk Borg** (`morkborg`) está instalado no **Foundry VTT v12**.
+2. Na tela inicial do Foundry, acesse **Módulos Complementares → Instalar Módulo**.
+3. No campo **URL do Manifesto** (na parte inferior da janela), cole:
+  ```text
+   [https://raw.githubusercontent.com/adambravo79/red-borg-ptbr/main/module.json](https://raw.githubusercontent.com/adambravo79/red-borg-ptbr/main/module.json)
+  ```
+
+4. Clique em **Instalar**.
+5. Abra seu mundo, acesse **Configurações de Jogo → Gerenciar Módulos**, marque **Red Borg - Edição Brasileira (PT-BR) + Code Red: Uprising** e salve.
+
+### Opção 2: Via Git Clone (Manual)
+
+1. Clone este repositório dentro da pasta de módulos do Foundry:
+```bash
+cd /caminho/para/FoundryData/Data/modules
+git clone https://github.com/adambravo79/red-borg-ptbr.git
+
+```
+
+2. Reinicie o servidor do Foundry VTT para carregar os compêndios.
+3. Ative o módulo em **Configurações de Jogo → Gerenciar Módulos**.
 
 ---
 
-## Checklist para Manutenção / Novos Commits no Git
+## Checklist para Manutenção e Releases
 
-* Sempre que adicionar novos itens, classes, inimigos ou tabelas no Foundry, exporte-os para os compêndios dentro de `packs/` antes de fechar o mundo (o Foundry grava os dados nos bancos LevelDB dentro de `packs/`).
-* Certifique-se de que não há `.gitignore` bloqueando a pasta `packs/` nem a pasta `assets/fonts/`.
+* Sempre que adicionar novos itens, classes, inimigos ou tabelas no Foundry, exporte-os para os compêndios dentro de `packs/` e feche o mundo (*Retornar à Configuração*) antes de executar comandos Git, garantindo que o LevelDB libere os arquivos `LOCK`.
+* Certifique-se de que o `.gitignore` não bloqueia a pasta `packs/` nem a pasta `assets/fonts/`.
+* Para atualizar o link de instalação direta, gere um novo pacote `red-borg-ptbr.zip` contendo a pasta raiz `red-borg-ptbr/` e anexe-o à nova **Release** no GitHub.
 
 ---
 
 ## Créditos e Licenças
 
-* **Red Borg:** Produzido por Mondiversi — Ideia original de Amos Pons, texto de Marco Marangoni, design gráfico de Umberto Spaticchia.
+* **Red Borg:** Produzido por Mondiversi - Ideia original de Amos Pons, texto de Marco Marangoni, design gráfico de Umberto Spaticchia.
 * **Code Red: Uprising:** Escrito e diagramado por Ilias Iovis (`https://iliasiovis.itch.io/`).
+* **Adaptação e Módulo Foundry VTT (PT-BR):** André Soares Nascimento (`AdamBravo79`).
 * **Licença de Compatibilidade:** Publicado sob a *Mörk Borg Third Party License*. Mörk Borg é propriedade de Ockult Örtmästare Games e Stockholm Kartell.
+
+```
