@@ -1,0 +1,432 @@
+/* ==========================================================================
+   RED BORG PT-BR — Fontes Oficiais (+2pt) e Sobrescrita Completa do Tema
+   ========================================================================== */
+
+@font-face {
+  font-family: "Snowstorm";
+  src: url("../assets/fonts/Snowstorm.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SnowstormKraft";
+  src: url("../assets/fonts/Snowstorm Kraft.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "StardosStencil";
+  src: url("../assets/fonts/StardosStencil-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 1. Sobrescreve as variáveis nativas do sistema Mörk Borg */
+:root {
+  --rb-red: #c8102e;
+  --rb-red-dark: #8a081d;
+  --rb-black: #111111;
+  --rb-cream: #f4efe6;
+  --rb-gold: #d4af37;
+
+  --background-color: #111111 !important;
+  --foreground-color: #f4efe6 !important;
+  --foreground-alt-color: #c8102e !important;
+  --highlight-background-color: #c8102e !important;
+  --highlight-foreground-color: #f4efe6 !important;
+  --sidebar-background-color: #111111 !important;
+  --sidebar-foreground-color: #f4efe6 !important;
+  --sidebar-button-background-color: #c8102e !important;
+  --sidebar-button-foreground-color: #f4efe6 !important;
+  --window-background: #111111 !important;
+  --window-border-color: #c8102e !important;
+
+  --chat-font: "Snowstorm", sans-serif !important;
+  --chat-info-font: "SnowstormKraft", sans-serif !important;
+  --h1-font: "StardosStencil", sans-serif !important;
+  --h2-font: "SnowstormKraft", sans-serif !important;
+  --h3-font: "SnowstormKraft", sans-serif !important;
+  --item-font: "Snowstorm", sans-serif !important;
+  --button-font: "SnowstormKraft", sans-serif !important;
+  --journal-font: "Snowstorm", sans-serif !important;
+  --journal-font-size: 20px !important;
+}
+
+/* 2. Títulos Maiores, Nome do Personagem e Siglas de Atributos (Stardos Stencil +2pt) */
+.morkborg.sheet.actor input[type="text"].actor-name,
+.morkborg.sheet.item .sheet-header .item-name input[type="text"] {
+  font-family: "StardosStencil", sans-serif !important;
+  font-size: 28px !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.morkborg.sheet.actor .sheet-header .ability-label {
+  font-family: "StardosStencil", sans-serif !important;
+  font-size: 22px !important;
+  margin-top: 7px !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.morkborg.sheet h1,
+#scvmfactory h2 {
+  font-family: "StardosStencil", sans-serif !important;
+  font-size: 26px !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+#chat-log .chat-message .message-header .message-sender {
+  font-family: "StardosStencil", sans-serif !important;
+  font-size: 22px !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* 3. Títulos Médios, Classe, Abas, Rótulos e Botões (Snowstorm Kraft +2pt) */
+.morkborg.sheet .window-header {
+  font-family: "SnowstormKraft", "Snowstorm", sans-serif !important;
+  font-size: 16px !important;
+  letter-spacing: 0.04em;
+}
+
+.morkborg.sheet.actor .sheet-header .classname-row label.classname {
+  font-family: "SnowstormKraft", "Snowstorm", sans-serif !important;
+  font-size: 30px !important;
+  letter-spacing: 0.04em;
+}
+
+.morkborg.sheet.actor .sheet-header .actor-subtitle,
+.morkborg.sheet.item .sheet-header .item-subtitle,
+.morkborg .items-list .items-header .item-name {
+  font-family: "SnowstormKraft", "Snowstorm", sans-serif !important;
+  font-size: 26px !important;
+  letter-spacing: 0.04em;
+}
+
+.morkborg.sheet h2,
+.morkborg.sheet h3,
+.morkborg.sheet.actor .stat-label,
+#scvmfactory h3 {
+  font-family: "SnowstormKraft", "Snowstorm", sans-serif !important;
+  font-size: 24px !important;
+  letter-spacing: 0.04em;
+}
+
+.morkborg.sheet.actor .sheet-tabs .item,
+.morkborg.sheet.item .sheet-tabs .item {
+  font-family: "SnowstormKraft", "Snowstorm", sans-serif !important;
+  font-size: 18px !important;
+  line-height: 28px !important;
+  padding: 0 6px !important;
+  letter-spacing: 0.04em;
+}
+
+.morkborg.sheet button,
+.morkborg.sheet.actor .sheet-button,
+.morkborg.sheet.actor .item-button,
+.morkborg.sheet.actor .roll-button,
+#actors .directory-header button.create-scvm,
+#scvmfactory button {
+  font-family: "SnowstormKraft", "Snowstorm", sans-serif !important;
+  font-size: 14px !important;
+  letter-spacing: 0.04em;
+}
+
+/* 4. Texto Corrido, Números, Regras, Itens e Chat (Snowstorm +2pt) */
+.morkborg.sheet .window-content {
+  font-family: "Snowstorm", sans-serif !important;
+  font-size: 15px !important;
+}
+
+.morkborg.sheet.actor .rule-text {
+  font-family: "Snowstorm", sans-serif !important;
+  font-size: 12pt !important;
+}
+
+.morkborg.sheet.actor .stat-input,
+.morkborg.sheet.actor .stat-value,
+.morkborg.sheet.actor .sheet-header .ability-input {
+  font-family: "Snowstorm", sans-serif !important;
+  font-size: 16pt !important;
+}
+
+.morkborg .item-list .item-name,
+.morkborg .item-list .item-fields {
+  font-family: "Snowstorm", sans-serif !important;
+  font-size: 14pt !important;
+}
+
+.morkborg.sheet .editor-content,
+.morkborg.sheet textarea {
+  font-family: "Snowstorm", sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.45;
+}
+
+#chat-log .chat-message {
+  font-family: "Snowstorm", sans-serif !important;
+  font-size: 18px !important;
+}
+
+#chat-log .chat-message .message-header span.flavor-text,
+.chat-message .roll-card .roll-title {
+  font-family: "SnowstormKraft", sans-serif !important;
+  font-size: 16px !important;
+}
+
+.chat-message .roll-card .card-title {
+  font-family: "SnowstormKraft", sans-serif !important;
+  font-size: 22px !important;
+}
+
+.chat-message .roll-card .roll-row {
+  font-family: "Snowstorm", sans-serif !important;
+  font-size: 20px !important;
+}
+
+.chat-message .roll-card .outcome-row {
+  font-family: "StardosStencil", sans-serif !important;
+  font-size: 30px !important;
+}
+
+/* 5. Janelas e Fichas */
+.morkborg.sheet .window-content {
+  background: var(--rb-black) !important;
+  color: var(--rb-cream) !important;
+  border: 2px solid var(--rb-red) !important;
+}
+
+.morkborg.sheet .window-header {
+  background: var(--rb-red) !important;
+  color: var(--rb-cream) !important;
+  border-bottom: 2px solid var(--rb-black) !important;
+  text-transform: uppercase;
+}
+
+/* 6. Inputs e Caixas de Atributos */
+.morkborg.sheet input[type="text"],
+.morkborg.sheet input[type="number"],
+.morkborg.sheet.actor .stat-input,
+.morkborg.sheet.actor .sheet-header .ability-input {
+  color: var(--rb-cream) !important;
+  background: rgba(200, 16, 46, 0.1) !important;
+  border: 1px solid var(--rb-red) !important;
+}
+
+.morkborg.sheet input[type="text"]:focus,
+.morkborg.sheet input[type="number"]:focus {
+  border-color: var(--rb-gold) !important;
+  box-shadow: 0 0 6px rgba(200, 16, 46, 0.6) !important;
+}
+
+/* 7. Botões */
+.morkborg.sheet button,
+.morkborg.sheet.actor .sheet-button,
+.morkborg.sheet.actor .item-button,
+.morkborg.sheet.actor .roll-button,
+#actors .directory-header button.create-scvm,
+#scvmfactory button {
+  background: var(--rb-red) !important;
+  color: var(--rb-cream) !important;
+  border: 1px solid var(--rb-cream) !important;
+  border-radius: 0 !important;
+  text-transform: uppercase !important;
+  box-shadow: 2px 2px 0px #000 !important;
+}
+
+.morkborg.sheet button:hover,
+.morkborg.sheet.actor .sheet-button:hover,
+.morkborg.sheet.actor .item-button:hover,
+.morkborg.sheet.actor .roll-button:hover,
+#actors .directory-header button.create-scvm:hover,
+#scvmfactory button:hover {
+  background: var(--rb-cream) !important;
+  color: var(--rb-red) !important;
+  border-color: var(--rb-red) !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+
+/* 8. Abas e Corpo da Ficha */
+.morkborg.sheet .sheet-tabs {
+  background: #1a1a1a !important;
+  border-top: 2px solid var(--rb-red) !important;
+  border-bottom: 2px solid var(--rb-red) !important;
+}
+
+.morkborg.sheet .sheet-tabs .item {
+  color: var(--rb-cream) !important;
+  border-bottom: none !important;
+}
+
+.morkborg.sheet .sheet-tabs .item.active {
+  background: var(--rb-red) !important;
+  color: var(--rb-cream) !important;
+  border: none !important;
+}
+
+.morkborg.sheet.actor .sheet-body .tab,
+.morkborg.sheet.item .sheet-body .tab {
+  border-color: var(--rb-red) !important;
+}
+
+/* 9. Chat e Cartões de Rolagem */
+#chat-log .chat-message {
+  border: 2px solid var(--rb-red) !important;
+}
+
+.chat-message .roll-card {
+  background: var(--rb-cream) !important;
+  color: var(--rb-black) !important;
+  border: 2px solid var(--rb-red) !important;
+}
+
+.chat-message .roll-card .card-title {
+  background: var(--rb-red) !important;
+  color: var(--rb-cream) !important;
+}
+
+.chat-message .roll-card .roll-row {
+  background: var(--rb-black) !important;
+  color: var(--rb-cream) !important;
+  border: 1px solid var(--rb-red) !important;
+}
+
+/* ==========================================================================
+   10. REMODELAGEM DO CABEÇALHO DA FICHA (Nome topo + Foto ao lado de Classe)
+   ========================================================================== */
+
+.morkborg.sheet.actor.character .sheet-header.rb-custom-header {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 0 0 auto !important;
+  gap: 6px !important;
+  padding: 6px 8px !important;
+}
+
+/* Faixa 1: Nome do Camarada em toda a largura + Botão Dado */
+.morkborg.sheet.actor.character .sheet-header.rb-custom-header .name-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+  flex: 0 0 auto !important;
+  margin-bottom: 0 !important;
+}
+
+.morkborg.sheet.actor.character .sheet-header.rb-custom-header input[type="text"].actor-name {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  font-size: 26px !important;
+  height: 38px !important;
+  padding: 0 8px !important;
+  text-align: center !important;
+}
+
+.morkborg.sheet.actor.character .sheet-header.rb-custom-header .rb-sheet-nome-btn {
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+}
+
+/* Faixa 2: Foto à esquerda exatamente ao lado de Classe, PV e Usos/Recursos */
+.morkborg.sheet.actor.character .sheet-header.rb-custom-header .rb-header-middle {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+.morkborg.sheet.actor.character .sheet-header.rb-custom-header .header-col1 {
+  flex: 0 0 118px !important;
+  width: 118px !important;
+  height: 118px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 2px solid var(--rb-red) !important;
+}
+
+.morkborg.sheet.actor.character .sheet-header.rb-custom-header .header-col1 .profile-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.morkborg.sheet.actor.character .sheet-header.rb-custom-header .header-col2 {
+  flex: 1 1 auto !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+.morkborg.sheet.actor.character .sheet-header.rb-custom-header .classname-row,
+.morkborg.sheet.actor.character .sheet-header.rb-custom-header .hitpoints-row,
+.morkborg.sheet.actor.character .sheet-header.rb-custom-header .omens-row {
+  margin-bottom: 2px !important;
+  min-height: 32px !important;
+  align-items: center !important;
+}
+
+/* Faixa 3: Os 4 Atributos em linha ocupando toda a largura */
+.morkborg.sheet.actor.character .sheet-header.rb-custom-header .header-col3.rb-abilities-horizontal {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-around !important;
+  align-items: center !important;
+  width: 100% !important;
+  flex: 0 0 auto !important;
+  margin: 2px 0 !important;
+  padding: 4px 8px !important;
+  background: rgba(200, 16, 46, 0.1) !important;
+  border-top: 1px solid var(--rb-red) !important;
+  border-bottom: 1px solid var(--rb-red) !important;
+}
+
+.morkborg.sheet.actor.character .sheet-header.rb-custom-header .rb-abilities-horizontal .ability-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  margin: 0 !important;
+  gap: 6px !important;
+}
+
+.morkborg.sheet.actor.character .sheet-header.rb-custom-header .rb-abilities-horizontal .ability-input {
+  float: none !important;
+  width: 38px !important;
+  height: 34px !important;
+  padding: 2px !important;
+  font-size: 15pt !important;
+  line-height: 1.2 !important;
+}
+
+.morkborg.sheet.actor.character .sheet-header.rb-custom-header .rb-abilities-horizontal .ability-label {
+  float: none !important;
+  margin: 0 !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+}
+
+/* Faixa 4: Botões de ação em toda a largura */
+.morkborg.sheet.actor.character .sheet-header.rb-custom-header .rb-buttons-full {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 6px !important;
+  width: 100% !important;
+  margin-top: 0 !important;
+}
+
+.morkborg.sheet.actor.character .sheet-header.rb-custom-header .rb-buttons-full button {
+  flex: 1 1 0 !important;
+  height: 30px !important;
+}

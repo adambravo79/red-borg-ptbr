@@ -1,0 +1,124 @@
+{
+  "id": "red-borg-ptbr",
+  "title": "Red Borg — Edição Brasileira (PT-BR)",
+  "description": "Adaptação completa, tradução e compêndios de Red Borg para o sistema Mörk Borg no Foundry VTT, incluindo classes revolucionárias, gerador de nomes, painel de andamento da revolução e identidade visual oficial.",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "12",
+    "verified": "12"
+  },
+  "authors": [
+    {
+      "name": "André Soares Nascimento",
+      "discord": "AdamBravo7900"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "morkborg",
+        "type": "system",
+        "compatibility": {
+          "minimum": "4.0.0",
+          "maximum": "4.9.9"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/redborg.js"
+  ],
+  "styles": [
+    "styles/redborg.css"
+  ],
+  "languages": [
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    }
+  ],
+  "packs": [
+    {
+      "name": "classes",
+      "label": "Red Borg: Classes Revolucionárias",
+      "path": "packs/classes",
+      "type": "Item",
+      "system": "morkborg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "equipamentos",
+      "label": "Red Borg: Armas, Proteções e Equipamentos",
+      "path": "packs/equipamentos",
+      "type": "Item",
+      "system": "morkborg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "cantos-simbolos",
+      "label": "Red Borg: Cantos e Símbolos",
+      "path": "packs/cantos-simbolos",
+      "type": "Item",
+      "system": "morkborg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tabelas",
+      "label": "Red Borg: Tabelas da Revolução",
+      "path": "packs/tabelas",
+      "type": "RollTable",
+      "system": "morkborg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "inimigos",
+      "label": "Red Borg: Forças do Regime e Inimigos",
+      "path": "packs/inimigos",
+      "type": "Actor",
+      "system": "morkborg",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "regras",
+      "label": "Red Borg: Regras e Cenário",
+      "path": "packs/regras",
+      "type": "JournalEntry",
+      "system": "morkborg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Red Borg PT-BR",
+      "sorting": "m",
+      "color": "#c8102e",
+      "packs": [
+        "classes",
+        "equipamentos",
+        "cantos-simbolos",
+        "tabelas",
+        "inimigos",
+        "regras"
+      ]
+    }
+  ]
+}
