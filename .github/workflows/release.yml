@@ -1,0 +1,57 @@
+name: Build & Release Foundry Module
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Read version from module.json
+        id: meta
+        run: |
+          VERSION=$(jq -r '.version' module.json)
+          ID=$(jq -r '.id' module.json)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "zip_name=${ID}.zip" >> "$GITHUB_OUTPUT"
+
+      - name: Check if release tag already exists
+        id: check_tag
+        run: |
+          if git rev-parse "${{ steps.meta.outputs.tag }}" >/dev/null 2>&1 || gh release view "${{ steps.meta.outputs.tag }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Package module ZIP
+        if: steps.check_tag.outputs.exists == 'false'
+        run: |
+          rm -rf build
+          mkdir -p build
+          cp -r module.json README.md assets lang packs scripts styles build/
+          rm -rf build/packs/_source
+          find build/packs -name "LOCK" -delete
+          (cd build && zip -r "../${{ steps.meta.outputs.zip_name }}" .)
+
+      - name: Create GitHub Release
+        if: steps.check_tag.outputs.exists == 'false'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "Red Borg PT-BR ${{ steps.meta.outputs.tag }}"
+          generate_release_notes: true
+          files: |
+            ${{ steps.meta.outputs.zip_name }}
+            module.json

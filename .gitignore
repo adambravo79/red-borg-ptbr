@@ -195,3 +195,4 @@ $RECYCLE.BIN/
 # Foundry VTT LevelDB locks & build zip
 packs/**/LOCK
 *.zip
+/subindo-versao.md
