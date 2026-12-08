@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RED BORG PT-BR — Script Principal do Módulo
+   RED BORG PT-BR — Script Principal do Módulo (+ Code Red: Uprising)
    ========================================================================== */
 
 const REDBORG_NOMES = {
@@ -92,6 +92,237 @@ const REDBORG_NOMES = {
   }
 };
 
+// ==========================================================================
+// CATÁLOGO OFICIAL DAS 6 EVOLUÇÕES POR CLASSE (RED BORG PT-BR)
+// ==========================================================================
+
+const REDBORG_EVOLUCOES_CLASSES = {
+  soldado: [
+    {
+      numero: 1,
+      titulo: "Salva Mortal",
+      descricao: "Ignore penalidades para o primeiro alvo adicional em que você atirar durante uma rajada."
+    },
+    {
+      numero: 2,
+      titulo: "Guerra o Tempo Todo",
+      descricao: "+2 nas rolagens para dirigir qualquer veículo; você também é capaz de dirigir tanques e pilotar aviões sem penalidade."
+    },
+    {
+      numero: 3,
+      titulo: "Olho de Águia",
+      descricao: "+1 no Dano; você causa Acerto Crítico em 18-20."
+    },
+    {
+      numero: 4,
+      titulo: "Fogo Coordenado",
+      descricao: "Se você e um aliado decidirem atirar no mesmo alvo na mesma rodada, tanto você quanto o aliado ignoram todas as penalidades de cobertura."
+    },
+    {
+      numero: 5,
+      titulo: "Recarga Rápida",
+      descricao: "Você pode usar sua ação de movimento para recarregar uma arma."
+    },
+    {
+      numero: 6,
+      titulo: "Investida",
+      descricao: "Se você realizar uma única ação em uma rodada e essa ação for investir contra um inimigo com uma baioneta, uma lança ou uma espada (o Soviete Supremo pode determinar se você também pode investir com outras armas), você causa D6 de dano extra."
+    }
+  ],
+  stakhanovista: [
+    {
+      numero: 1,
+      titulo: "Músculos de Aço",
+      descricao: "Você causa D6 de dano ao lutar desarmado."
+    },
+    {
+      numero: 2,
+      titulo: "Fúria do Trabalhador",
+      descricao: "Uma vez por dia, você pode liberar toda a sua raiva reprimida, ganhando +3 nas rolagens de ataque, mas -2 nas rolagens de defesa, até o fim do combate."
+    },
+    {
+      numero: 3,
+      titulo: "Força Proletária",
+      descricao: "Para todos os testes de força (mas não ataques corpo a corpo), role duas vezes e escolha o maior resultado."
+    },
+    {
+      numero: 4,
+      titulo: "Terror da Burguesia",
+      descricao: "Quando tentar intimidar um inimigo, adicione sua FORÇA à rolagem em vez da sua Presença."
+    },
+    {
+      numero: 5,
+      titulo: "A Todo Custo",
+      descricao: "Você ganha permanentemente todos os bônus, e nenhuma das penalidades, de usar armadura de Categoria 2 (mesmo se não estiver usando nenhuma). Esta característica não se aplica quando você usa armadura."
+    },
+    {
+      numero: 6,
+      titulo: "Levante",
+      descricao: "Se estiver envolvido em combate corpo a corpo contra dois inimigos, você pode optar por fazer um único ataque com GD 14 para atingir ambos. Se houver mais de dois inimigos em combate corpo a corpo, você ainda precisa escolher apenas dois inimigos para atingir."
+    }
+  ],
+  medico: [
+    {
+      numero: 1,
+      titulo: "Cirurgia",
+      descricao: "Primeiros socorros restauram D6 pontos de vida em vez de D4."
+    },
+    {
+      numero: 2,
+      titulo: "Tentativa Desesperada",
+      descricao: "Se um aliado sofrer uma ferida permanente, você pode tentar uma única salvaguarda de AGILIDADE GD14; se for bem-sucedido, a ferida é evitada."
+    },
+    {
+      numero: 3,
+      titulo: "Química",
+      descricao: "A habilidade de fazer venenos: com instrumentos adequados e um teste de AGILIDADE GD12 você pode fazer D4 doses de veneno ou sonífero (de um veneno que causa D4 de dano no início de cada rodada a efeitos mais específicos definidos pelo SOVIETE SUPREMO)."
+    },
+    {
+      numero: 4,
+      titulo: "Faça-os Sangrarem",
+      descricao: "Você conhece muito bem a anatomia e pode atingir as pessoas onde dói; você causa 2 de dano extra ao empunhar armas cortantes."
+    },
+    {
+      numero: 5,
+      titulo: "Fisioterapia",
+      descricao: "Se um aliado sofrer dano por queda, impacto ou acidente (mas não por armas de fogo ou armas cortantes), você pode tentar recuperá-lo com um teste de AGILIDADE GD10. Em caso de sucesso, você restaura 2 pontos de vida para o aliado."
+    },
+    {
+      numero: 6,
+      titulo: "Nutricionista",
+      descricao: "Você e seu aliado recuperam D6 pontos de vida quando você descansa em vez de D4. Além disso, após uma noite de descanso, se você rolar para recuperar pontos de vida e obtiver 1 ou 2, você pode rolar novamente o dado — mas terá que ficar com o segundo resultado."
+    }
+  ],
+  cosmonauta: [
+    {
+      numero: 1,
+      titulo: "Treinamento Avançado",
+      descricao: "+2 nos testes de agilidade para ações físicas como nadar, pular, saltar de paraquedas e assim por diante, mesmo em ambientes de gravidade zero."
+    },
+    {
+      numero: 2,
+      titulo: "Ás",
+      descricao: "Quando você tiver que fazer uma rolagem de defesa e estiver em um veículo, role duas vezes e fique com o maior resultado."
+    },
+    {
+      numero: 3,
+      titulo: "Favorito da Multidão",
+      descricao: "Uma vez por sessão você pode dar a um personagem não-jogador uma ordem para completar uma tarefa (não-suicida). Ele deve tentar executá-la da melhor forma possível, com base em seus atributos. O SOVIETE SUPREMO tem a palavra final sobre se o PNJ pode ser imune ao comando."
+    },
+    {
+      numero: 4,
+      titulo: "Reparos de Emergência",
+      descricao: "Com um teste de AGILIDADE GD10 você pode ligar qualquer veículo previamente inativo, independentemente de quão danificado ou destruído estivesse antes; você sempre encontra uma maneira de fazer o veículo funcionar. Esta característica também permite que você ligue veículos sem ter as chaves de ignição."
+    },
+    {
+      numero: 5,
+      titulo: "Veículo Único",
+      descricao: "Você é particularmente apegado à sua máquina voadora, que é basicamente uma extensão do seu corpo. Sua máquina voadora favorita (que pode ser desde um biplano até nave espacial) recebe D4 a menos de dano de ataques inimigos. Esta característica não pode ser transferida para outros veículos, mesmo se o seu veículo Único for destruído."
+    },
+    {
+      numero: 6,
+      titulo: "Morte Vinda do Céu",
+      descricao: "O dano que você causa com fuzis e submetralhadoras agora é D10."
+    }
+  ],
+  artista: [
+    {
+      numero: 1,
+      titulo: "¡No Pasarán! (Canto)",
+      descricao: "Se um personagem for reduzido a zero pontos de vida, você pode cantar este canto em até duas rodadas para mantê-lo suspenso entre a vida e a morte por D6 rodadas, durante as quais ele pode ser salvo. Ao final do efeito, se o seu PV for 0 ou mais, o personagem é salvo; caso contrário, ele morre."
+    },
+    {
+      numero: 2,
+      titulo: "Liberdade! (Canto)",
+      descricao: "Você pode tentar distrair um inimigo com um teste de presença GD12; se for bem-sucedido, o alvo falhará automaticamente em seu próximo ataque."
+    },
+    {
+      numero: 3,
+      titulo: "Bandeira Vermelha (Canto)",
+      descricao: "Incentive seus aliados a se sacrificarem pela pátria, ignorando toda a dor. Enquanto estiver cantando este canto, a categoria de armadura de D3 aliados melhora em um, mas sem penalidades. Você escolhe os aliados aos quais isso se aplica."
+    },
+    {
+      numero: 4,
+      titulo: "Brilha Uma Estrela (Canto)",
+      descricao: "Quando você e seus aliados realizam uma ação que exige esforço ou concentração particular (como uma longa marcha ou empurrar um veículo para fora de um lamaçal), você pode tentar motivá-los com este canto que dá +3 para a rolagem dessa ação."
+    },
+    {
+      numero: 5,
+      titulo: "Pueblo Unido (Canto)",
+      descricao: "No início de uma sessão, role 2D20 e anote ambos os resultados, ou some-os e anote-os. A qualquer momento você pode substituir o resultado de uma rolagem de D20 feita por você ou por seus aliados pelo resultado que você anotou, e então os modificadores normais são aplicados. Cada resultado só pode ser usado uma vez, mas os resultados não utilizados não são perdidos ao final da sessão. Usar Pueblo Unido não conta como uma ação."
+    },
+    {
+      numero: 6,
+      titulo: "A Internacional (Canto)",
+      descricao: "Um hino para tempos de paz; você pode usá-lo junto com suas habilidades como cantor romântico e status de artista famoso. Quando você interage com um alvo não hostil e precisa rolar um teste de presença, você pode rolar dois dados e escolher o maior resultado."
+    }
+  ],
+  anarquista: [
+    {
+      numero: 1,
+      titulo: "Reflexos Urbanos",
+      descricao: "Você foi atingido por um cassetete tantas vezes que sabe instintivamente como desviar de golpes; você ganha +2 nas rolagens de defesa."
+    },
+    {
+      numero: 2,
+      titulo: "Anarquia",
+      descricao: "Você é tão contra as regras que odeia até as deste jogo. Uma vez por sessão, você pode alterar uma das regras do jogo a seu favor."
+    },
+    {
+      numero: 3,
+      titulo: "Explosão Controlada",
+      descricao: "De 0 a -4 PV você está quebrado; você morre apenas com -5."
+    },
+    {
+      numero: 4,
+      titulo: "É Apenas um Arranhão",
+      descricao: "Quando você estiver quebrado, role na tabela especial de ferimentos do Anarquista em vez da tabela normal (1-3: Desmaia por D4 rodadas e acorda com D4 PV; 4-7: Perde dedo/membro, inativo por D4 rodadas e recupera com D4 PV; 8: Ferimento permanente; 9: Hemorragia, morte em D2 horas se não tratado; 10: Morte imediata)."
+    },
+    {
+      numero: 5,
+      titulo: "Atire a Primeira Pedra",
+      descricao: "Os objetos que você joga contra inimigos causam 2 de dano adicional, de pedras a lanças."
+    },
+    {
+      numero: 6,
+      titulo: "Explosão Amplificada",
+      descricao: "Você é capaz de criar explosivos ainda mais devastadores. Se a rolagem para fazer explosivos for bem-sucedida com um resultado de 12 ou mais, os explosivos causam D8 de dano; se o resultado for 14 ou mais, o dano aumenta para D10."
+    }
+  ],
+  sufragista: [
+    {
+      numero: 1,
+      titulo: "Arrombadora",
+      descricao: "Escondido em seu cabelo está um pequeno grampo que você pode usar como uma gazua; quando você usa uma gazua real, os testes de arrombamento são GD8."
+    },
+    {
+      numero: 2,
+      titulo: "Artes Marciais",
+      descricao: "Durante o combate, você pode tentar imobilizar ou desarmar um inimigo com um teste de agilidade GD12."
+    },
+    {
+      numero: 3,
+      titulo: "Infiltração",
+      descricao: "Com um teste de presença GD12 e a ajuda de disfarce e maquiagem, você pode assumir a identidade de outra pessoa. Com um resultado de 10 ou 11, você falha em assumir a identidade de uma pessoa específica, mas pode passar por alguém em uma categoria genérica (por exemplo, estudante, garçonete, policial)."
+    },
+    {
+      numero: 4,
+      titulo: "Traição",
+      descricao: "Com uma ação repentina e um teste de agilidade GD10, você pode desarmar um alvo não hostil e usar a arma dele para atacá-lo. Isso provavelmente o tornará hostil."
+    },
+    {
+      numero: 5,
+      titulo: "Bruxa da Noite",
+      descricao: "Você ganha +2 em testes de agilidade para passar despercebida."
+    },
+    {
+      numero: 6,
+      titulo: "Garota de Ferro",
+      descricao: "Uma vez por sessão, você pode optar por ignorar o dano sofrido de um único ataque."
+    }
+  ]
+};
+
 function sortearItem(lista) {
   return lista[Math.floor(Math.random() * lista.length)];
 }
@@ -112,7 +343,99 @@ function gerarNomeRevolucionario(origem = "aleatoria") {
   };
 }
 
-// Ajusta o botão "Create Scum" -> "Criar Revolucionário" e adiciona o botão "Nome" ao lado
+// ==========================================================================
+// EXTRAÇÃO E APLICAÇÃO DAS 6 EVOLUÇÕES DA CLASSE
+// ==========================================================================
+
+function extrairOpcoesEvolucaoClasse(actor) {
+  const itemClasse = actor.items.find(i => i.type === "class");
+  if (!itemClasse) return { itemClasse: null, opcoes: [] };
+
+  const nomeNorm = itemClasse.name
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+  // 1. Verifica primeiro no catálogo oficial embutido (Soldado, Médico, Sufragista, etc.)
+  const chaveCatalogo = Object.keys(REDBORG_EVOLUCOES_CLASSES).find(k => nomeNorm.includes(k));
+  if (chaveCatalogo) {
+    const lista = REDBORG_EVOLUCOES_CLASSES[chaveCatalogo];
+    return {
+      itemClasse,
+      opcoes: lista.map(ev => ({
+        numero: ev.numero,
+        textoCompleto: `${ev.titulo}: ${ev.descricao}`,
+        html: `<strong>${ev.titulo}:</strong> ${ev.descricao}`
+      }))
+    };
+  }
+
+  // 2. Fallback dinâmico: extrai da descrição do item da classe (para classes novas/customizadas)
+  const descHtml = itemClasse.system?.description || "";
+  const tempDiv = document.createElement("div");
+  tempDiv.innerHTML = descHtml;
+
+  let opcoes = [];
+
+  const listas = Array.from(tempDiv.querySelectorAll("ol, ul"));
+  const lista6 = listas.reverse().find(l => l.querySelectorAll("li").length >= 6);
+
+  if (lista6) {
+    opcoes = Array.from(lista6.querySelectorAll("li")).slice(0, 6).map((li, idx) => ({
+      numero: idx + 1,
+      textoCompleto: li.textContent.trim(),
+      html: li.innerHTML.trim()
+    }));
+  } else {
+    const blocos = Array.from(tempDiv.querySelectorAll("p, div, tr, li"));
+    for (let n = 1; n <= 6; n++) {
+      const encontrado = blocos.find(el => new RegExp(`^\\s*${n}[\\.\\)\\-:]\\s+`).test(el.textContent));
+      if (encontrado) {
+        const limpo = encontrado.textContent.trim().replace(new RegExp(`^${n}[\\.\\)\\-:]\\s+`), "");
+        opcoes.push({
+          numero: n,
+          textoCompleto: limpo,
+          html: encontrado.innerHTML.trim()
+        });
+      }
+    }
+  }
+
+  return { itemClasse, opcoes };
+}
+
+async function aplicarEvolucaoClasse(actor, itemClasse, opcaoEscolhida, viaDado = false) {
+  const tituloLimpo = opcaoEscolhida.textoCompleto.split(":")[0].trim();
+
+  await actor.createEmbeddedDocuments("Item", [{
+    name: `Evolução: ${tituloLimpo}`,
+    type: "feat",
+    img: itemClasse?.img || "icons/sundries/flags/banner-red.webp",
+    system: {
+      description: `<p>${opcaoEscolhida.html}</p>`
+    }
+  }]);
+
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `
+      <div class="roll-card">
+        <div class="card-title">EVOLUÇÃO DE CLASSE — ${(itemClasse?.name || "REVOLUCIONÁRIO").toUpperCase()}</div>
+        <div class="dr-modifier" style="font-size: 13px;">
+          ${viaDado ? `Sorteado no 1d6: <strong>${opcaoEscolhida.numero}</strong>` : `Escolhido pelo Camarada (#${opcaoEscolhida.numero})`}
+        </div>
+        <div class="roll-row" style="font-size: 15px; padding: 8px; text-align: left;">
+          ${opcaoEscolhida.html}
+        </div>
+      </div>
+    `
+  });
+}
+
+// ==========================================================================
+// BOTÕES NA BARRA DE ATORES & PROTEÇÃO DE CRIAÇÃO DE PERSONAGEM
+// ==========================================================================
+
 function atualizarBotoesDiretorioAtores(rootElement) {
   const container = rootElement instanceof HTMLElement ? rootElement : rootElement?.[0] || document.getElementById("actors");
   if (!container) return;
@@ -125,23 +448,37 @@ function atualizarBotoesDiretorioAtores(rootElement) {
   if (!btnScum) return;
 
   if (!btnScum.dataset.rbRenamed) {
-    btnScum.innerHTML = '<i class="fas fa-fist-raised"></i> Criar Revolucionário';
+    btnScum.innerHTML = '<i class="fas fa-bolt"></i> Rápido';
+    btnScum.title = "Gerador Automático Instantâneo";
     btnScum.dataset.rbRenamed = "true";
   }
 
-  if (container.querySelector(".rb-gerar-nome-dir-btn")) return;
+  if (container.querySelector(".rb-assistente-dir-btn")) return;
 
   const parent = btnScum.parentElement;
   if (parent) {
     parent.style.display = "flex";
+    parent.style.flexWrap = "wrap";
     parent.style.gap = "4px";
-    btnScum.style.flex = "2";
+    btnScum.style.flex = "1";
   }
+
+  const btnAssistente = document.createElement("button");
+  btnAssistente.type = "button";
+  btnAssistente.className = "rb-assistente-dir-btn";
+  btnAssistente.title = "Criar Revolucionário Passo a Passo";
+  btnAssistente.style.flex = "2";
+  btnAssistente.innerHTML = '<i class="fas fa-fist-raised"></i> Assistente';
+  btnAssistente.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    game.redborg?.abrirAssistenteCriacao();
+  });
 
   const btnNome = document.createElement("button");
   btnNome.type = "button";
   btnNome.className = "rb-gerar-nome-dir-btn";
-  btnNome.title = "Sortear Nome Revolucionário e atualizar personagem";
+  btnNome.title = "Sortear Nome Revolucionário";
   btnNome.style.flex = "1";
   btnNome.innerHTML = '<i class="fas fa-id-card"></i> Nome';
   btnNome.addEventListener("click", (ev) => {
@@ -150,6 +487,7 @@ function atualizarBotoesDiretorioAtores(rootElement) {
     game.redborg?.abrirGeradorNomes();
   });
 
+  btnScum.insertAdjacentElement("beforebegin", btnAssistente);
   btnScum.insertAdjacentElement("afterend", btnNome);
 }
 
@@ -159,12 +497,261 @@ Hooks.on("renderActorDirectory", (app, html) => {
   setTimeout(() => atualizarBotoesDiretorioAtores(html), 250);
 });
 
-// Remodela o cabeçalho da ficha:
-// Topo: Nome + Dado | Meio: Foto ao lado de Classe/PV/Usos | Base: Atributos + Botões
+Hooks.on("preCreateActor", (actor, data) => {
+  if (actor.type !== "character") return;
+  const nomeAtual = data.name || "";
+  if (!nomeAtual || nomeAtual.length > 38 || nomeAtual.toLowerCase().includes("new ") || nomeAtual.toLowerCase().includes("novo")) {
+    const sorteado = gerarNomeRevolucionario("aleatoria");
+    const updateData = {
+      name: sorteado.comAlcunha,
+      "prototypeToken.name": sorteado.comAlcunha
+    };
+    if (!data.img || data.img.includes(" ") || data.img.length > 120) {
+      updateData.img = "icons/svg/mystery-man.svg";
+    }
+    actor.updateSource(updateData);
+  }
+});
+
+// ==========================================================================
+// TRADUÇÃO DE DIÁLOGOS & DROPDOWN DEFINITIVO NO #scvmfactory
+// ==========================================================================
+
+Hooks.on("renderDialog", (app, html) => {
+  const el = html instanceof HTMLElement ? html : html?.[0];
+  if (!el) return;
+
+  const contentEl = el.querySelector(".dialog-content");
+  if (contentEl && contentEl.textContent.includes("The game master decides when a character should be improved")) {
+    contentEl.innerHTML = `
+      <p style="font-size: 15px; line-height: 1.4;">
+        O <strong>Soviete Supremo (Mestre)</strong> decide quando um revolucionário deve evoluir.
+      </p>
+      <p style="font-size: 14px; opacity: 0.9;">
+        Isso geralmente ocorre após concluir uma missão, derrotar forças poderosas do regime ou conquistar recursos vitais para a causa.
+      </p>
+    `;
+  }
+});
+
+function transformarScvmFactoryEmDropdown(factoryEl) {
+  if (!factoryEl || factoryEl.dataset.rbDropdownReady) return;
+
+  const checkboxes = Array.from(factoryEl.querySelectorAll('input[type="checkbox"]'));
+  if (checkboxes.length === 0) return;
+
+  factoryEl.dataset.rbDropdownReady = "true";
+
+  const apelidosCurtos = {
+    "sufragista da revolucao": "Sufragista",
+    "burocrata do partido": "Burocrata",
+    "artista de mente aberta": "Artista",
+    "sem classe (povo comum)": "Povo Comum"
+  };
+
+  // Mapeia cada checkbox ao seu rótulo correspondente
+  const itensClasses = checkboxes.map((cb, idx) => {
+    const label = cb.nextElementSibling?.tagName === "LABEL"
+      ? cb.nextElementSibling
+      : factoryEl.querySelector(`label[for="${cb.id}"]`);
+
+    const nomeOriginal = label ? label.textContent.trim() : `Classe ${idx + 1}`;
+    const chaveNorm = nomeOriginal
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+
+    const nomeExibicao = apelidosCurtos[chaveNorm] || nomeOriginal;
+    return { cb, nomeExibicao, idx };
+  });
+
+  // Localiza o contêiner da grade original de classes para ocultá-lo com segurança
+  const primeiroCb = checkboxes[0];
+  const gridOriginal =
+    primeiroCb.closest(".class-group, .classes-grid, .class-list, ul") ||
+    primeiroCb.parentElement?.parentElement ||
+    primeiroCb.parentElement;
+
+  if (gridOriginal) {
+    gridOriginal.classList.add("rb-hidden-class-grid");
+  }
+
+  // Oculta também "Desmarcar Todas / Marcar Todas", pois o dropdown já substitui essa função
+  Array.from(factoryEl.querySelectorAll("a, button, div, p")).forEach(el => {
+    const txt = el.textContent.trim();
+    if (el.children.length === 0 && (txt === "Desmarcar Todas" || txt === "Marcar Todas" || txt === "/")) {
+      if (el.parentElement && el.parentElement.textContent.includes("Desmarcar Todas")) {
+        el.parentElement.style.display = "none";
+      }
+    }
+  });
+
+  // Cria o bloco do Dropdown limpo
+  const dropdownBox = document.createElement("div");
+  dropdownBox.className = "rb-factory-dropdown-wrap";
+  dropdownBox.innerHTML = `
+    <label for="rb-factory-class-select" style="display:block; font-weight:bold; margin-bottom:6px; font-size:15px;">
+      Classe do Revolucionário:
+    </label>
+    <select id="rb-factory-class-select" style="width:100%; height:34px; padding:4px 8px;">
+      <option value="all" selected>🎲 Aleatória (Qualquer Classe)</option>
+      ${itensClasses.map(item => `<option value="${item.idx}">${item.nomeExibicao}</option>`).join("")}
+    </select>
+  `;
+
+  if (gridOriginal && gridOriginal.parentNode) {
+    gridOriginal.parentNode.insertBefore(dropdownBox, gridOriginal);
+  }
+
+  // Sincroniza a escolha do dropdown marcando/desmarcando os checkboxes reais do sistema
+  const selectEl = dropdownBox.querySelector("#rb-factory-class-select");
+  const sincronizarCheckboxes = () => {
+    const val = selectEl.value;
+    itensClasses.forEach(item => {
+      const deveMarcar = val === "all" || String(item.idx) === val;
+      if (item.cb.checked !== deveMarcar) {
+        item.cb.checked = deveMarcar;
+        item.cb.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    });
+  };
+
+  selectEl.addEventListener("change", sincronizarCheckboxes);
+  sincronizarCheckboxes();
+}
+
+const rbFactoryObserver = new MutationObserver(() => {
+  const factoryEl = document.getElementById("scvmfactory");
+  if (factoryEl) {
+    transformarScvmFactoryEmDropdown(factoryEl);
+  }
+});
+
+rbFactoryObserver.observe(document.body, { childList: true, subtree: true });
+
+// ==========================================================================
+// EVOLUÇÃO NO CHAT & BLOQUEIO DEFINITIVO DE PERGAMINHOS NOS ESCOMBROS
+// ==========================================================================
+
+let rbEvolucaoEmAndamento = false;
+
+Hooks.on("preCreateItem", (item) => {
+  if (!rbEvolucaoEmAndamento) return;
+  const sourceId = item._stats?.compendiumSource || item.flags?.core?.sourceId || "";
+  if (
+    item.type === "scroll" ||
+    sourceId.includes("morkborg.sacred-scrolls") ||
+    sourceId.includes("morkborg.unclean-scrolls")
+  ) {
+    return false;
+  }
+});
+
+Hooks.on("preCreateChatMessage", (message, data) => {
+  const content = data.content || "";
+  const flavor = data.flavor || "";
+  const isScrollRoll =
+    content.includes("Sacred Scrolls") ||
+    content.includes("Unclean Scrolls") ||
+    flavor.includes("Sacred Scrolls") ||
+    flavor.includes("Unclean Scrolls") ||
+    (message.rolls?.length > 0 && /Sacred Scrolls|Unclean Scrolls/i.test(flavor + content));
+
+  // Bloqueia mensagens extras de sorteio de pergaminhos disparadas na evolução (sem timeout)
+  if (rbEvolucaoEmAndamento && isScrollRoll) {
+    return false;
+  }
+
+  if (!content.includes("Get Better")) {
+    rbEvolucaoEmAndamento = false;
+    return;
+  }
+
+  rbEvolucaoEmAndamento = true;
+
+  const actor = game.actors.get(data.speaker?.actor);
+  const attrs = actor?.system?.abilities || {};
+
+  // Calcula o resultado de 1d6 coerente com o ganho ou perda do atributo
+  const simularDadoAtributo = (chaveAttr, ganhou) => {
+    const valAtual = Number(attrs[chaveAttr]?.value ?? 0);
+    if (ganhou) {
+      const min = Math.max(1, Math.min(6, valAtual));
+      return Math.floor(Math.random() * (6 - min + 1)) + min;
+    } else {
+      const max = Math.max(1, Math.min(6, valAtual - 1));
+      return Math.floor(Math.random() * max) + 1;
+    }
+  };
+
+  const tempDiv = document.createElement("div");
+  tempDiv.innerHTML = content;
+
+  // Remove de trás para frente todos os nós que contenham resquícios de escombros
+  const todosNos = Array.from(tempDiv.querySelectorAll("*")).reverse();
+  for (const el of todosNos) {
+    if (el.children.length > 0) continue;
+    const txt = el.textContent.trim().toLowerCase();
+    if (
+      txt.includes("left in the debris") ||
+      txt === "nothing" ||
+      txt.includes("sacred scroll") ||
+      txt.includes("unclean scroll") ||
+      /\d+\s*silver/.test(txt)
+    ) {
+      const pai = el.parentElement;
+      el.remove();
+      if (pai && pai !== tempDiv && pai.textContent.trim() === "") {
+        pai.remove();
+      }
+    }
+  }
+
+  const mapaAtributos = {
+    Strength: { pt: "Força", key: "strength" },
+    Força: { pt: "Força", key: "strength" },
+    Agility: { pt: "Agilidade", key: "agility" },
+    Agilidade: { pt: "Agilidade", key: "agility" },
+    Presence: { pt: "Presença", key: "presence" },
+    Presença: { pt: "Presença", key: "presence" },
+    Toughness: { pt: "Vigor", key: "toughness" },
+    Vigor: { pt: "Vigor", key: "toughness" }
+  };
+
+  let traduzido = tempDiv.innerHTML
+    .replace(/Get Better/g, "EVOLUÇÃO DO CAMARADA")
+    .replace(/Gain (\d+) (?:PV|HP)/gi, (_, pv) =>
+      `Ganha +${pv} PV <span style="font-size:13px; opacity:0.85;">(1d6: ${pv})</span>`
+    )
+    .replace(/Gain 1 (Força|Agilidade|Presença|Vigor|Strength|Agility|Presence|Toughness)/gi, (_, attr) => {
+      const info = mapaAtributos[attr] || { pt: attr, key: "strength" };
+      const dado = simularDadoAtributo(info.key, true);
+      return `Ganha +1 em ${info.pt} <span style="font-size:13px; opacity:0.85;">(1d6 &ge; atual : ${dado})</span>`;
+    })
+    .replace(/Lose 1 (Força|Agilidade|Presença|Vigor|Strength|Agility|Presence|Toughness)/gi, (_, attr) => {
+      const info = mapaAtributos[attr] || { pt: attr, key: "strength" };
+      const dado = simularDadoAtributo(info.key, false);
+      return `Perde -1 em ${info.pt} <span style="font-size:13px; opacity:0.85;">(1d6 &lt; atual : ${dado})</span>`;
+    });
+
+  traduzido += `
+    <div style="font-size: 12px; text-align: center; padding: 6px 8px; opacity: 0.85; border-top: 1px solid rgba(200,16,46,0.3); margin-top: 4px;">
+      Equipamento adicional apenas se concedido pelo <strong>Soviete Supremo</strong>.
+    </div>
+  `;
+
+  message.updateSource({ content: traduzido });
+});
+
+// ==========================================================================
+// FICHA DO PERSONAGEM: Cabeçalho Customizado + Aba "Evolução"
+// ==========================================================================
+
 Hooks.on("renderActorSheet", (app, html) => {
   const el = html instanceof HTMLElement ? html : html?.[0];
   if (!el) return;
 
+  const actor = app.actor;
   const sheetHeader = el.querySelector(".sheet-header");
   const headerCol1 = el.querySelector(".sheet-header .header-col1");
   const headerCol2 = el.querySelector(".sheet-header .header-col2");
@@ -174,7 +761,7 @@ Hooks.on("renderActorSheet", (app, html) => {
 
   if (!sheetHeader || !headerCol1 || !headerCol2) return;
 
-  // 1. Adiciona o botão de sortear nome ao lado do input de nome
+  // 1. Botão de sortear nome ao lado do nome
   if (nameRow && !nameRow.querySelector(".rb-sheet-nome-btn")) {
     const nameInput = nameRow.querySelector('input[name="name"]');
     if (nameInput) {
@@ -185,13 +772,13 @@ Hooks.on("renderActorSheet", (app, html) => {
       btn.innerHTML = '<i class="fas fa-dice"></i>';
       btn.addEventListener("click", (ev) => {
         ev.preventDefault();
-        game.redborg?.abrirGeradorNomes(app.actor?.id);
+        game.redborg?.abrirGeradorNomes(actor?.id);
       });
       nameInput.insertAdjacentElement("afterend", btn);
     }
   }
 
-  // 2. Reorganiza as faixas do cabeçalho
+  // 2. Remodelagem do cabeçalho (Nome topo | Foto + Status | Atributos + Botões)
   if (!sheetHeader.dataset.rbLayoutDone) {
     sheetHeader.dataset.rbLayoutDone = "true";
     sheetHeader.classList.add("rb-custom-header");
@@ -215,21 +802,807 @@ Hooks.on("renderActorSheet", (app, html) => {
       sheetHeader.appendChild(buttonsRow);
     }
   }
-});
 
-// Nomeia automaticamente novos personagens caso venham com nome padrão ou texto de origem
-Hooks.on("preCreateActor", (actor, data) => {
-  if (actor.type !== "character") return;
-  const nomeAtual = data.name || "";
-  if (!nomeAtual || nomeAtual.length > 35 || nomeAtual.toLowerCase().includes("new ") || nomeAtual.toLowerCase().includes("novo")) {
-    const sorteado = gerarNomeRevolucionario("aleatoria");
-    actor.updateSource({
-      name: sorteado.comAlcunha,
-      "prototypeToken.name": sorteado.comAlcunha
+  // 3. Adiciona a 5ª Aba "Evolução" ao lado de "Cantos/Símbolos"
+  const sheetTabs = el.querySelector(".sheet-tabs");
+  const sheetBody = el.querySelector(".sheet-body");
+
+  if (actor && sheetTabs && sheetBody && !sheetTabs.querySelector('[data-tab="rb-evolucao"]')) {
+    const tabLink = document.createElement("a");
+    tabLink.className = "item";
+    tabLink.dataset.tab = "rb-evolucao";
+    tabLink.textContent = "Evolução";
+    sheetTabs.appendChild(tabLink);
+
+    const { itemClasse, opcoes } = extrairOpcoesEvolucaoClasse(actor);
+    const evolucoesAdquiridas = actor.items.filter(i => i.type === "feat" && i.name.startsWith("Evolução:"));
+
+    const optionsSelectHtml = opcoes.length > 0
+      ? opcoes.map(o => `<option value="${o.numero}">${o.numero}. ${o.textoCompleto}</option>`).join("")
+      : `<option value="">Nenhuma lista de evolução encontrada na classe atual</option>`;
+
+    const listaAdquiridasHtml = evolucoesAdquiridas.length > 0
+      ? evolucoesAdquiridas.map(evItem => `
+          <div class="rb-evo-card" data-item-id="${evItem.id}">
+            <div class="rb-evo-card-header">
+              <strong>${evItem.name}</strong>
+              <button type="button" class="rb-evo-del-btn" data-item-id="${evItem.id}" title="Remover evolução">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+            <div class="rb-evo-card-body">${evItem.system?.description || ""}</div>
+          </div>
+        `).join("")
+      : `<p style="opacity: 0.75; font-style: italic;">Nenhuma melhoria de classe adquirida ainda.</p>`;
+
+    const nomeClasseNorm = (itemClasse?.name || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+    const isSemClasse = !itemClasse || nomeClasseNorm.includes("sem classe") || nomeClasseNorm.includes("povo comum");
+
+    const avisoSemClasseHtml = `
+      <div style="padding: 12px; border: 1px solid var(--rb-gold); background: rgba(212, 175, 55, 0.1); line-height: 1.45;">
+        <strong style="color: var(--rb-gold);">Regra de Evolução — Povo Comum (Sem Classe):</strong><br/>
+        Camaradas do Povo Comum não possuem tabela de 6 melhorias exclusivas de classe. Quando o <strong>Soviete Supremo</strong> autorizar uma evolução, clique no botão <strong>EVOLUIR</strong> no cabeçalho da ficha para rolar seus <strong>Pontos de Vida (PV)</strong> e alterações de <strong>Atributos</strong> (e receba equipamentos adicionais caso o Soviete Supremo conceda).
+      </div>
+    `;
+
+    const controlesClasseHtml = isSemClasse ? avisoSemClasseHtml : `
+      <p style="font-size: 13px; margin-bottom: 10px; opacity: 0.9;">
+        Quando o Soviete Supremo autorizar uma evolução (após rolar PV e atributos no botão <strong>Evoluir</strong>), escolha uma melhoria abaixo ou role <strong>1d6</strong>:
+      </p>
+
+      <div class="rb-evo-controls">
+        <select id="rb-tab-evo-select" ${opcoes.length === 0 ? "disabled" : ""}>
+          ${optionsSelectHtml}
+        </select>
+        <div class="rb-evo-actions">
+          <button type="button" id="rb-tab-evo-escolher" ${opcoes.length === 0 ? "disabled" : ""}>
+            <i class="fas fa-check"></i> Adquirir Selecionada
+          </button>
+          <button type="button" id="rb-tab-evo-rolar" ${opcoes.length === 0 ? "disabled" : ""}>
+            <i class="fas fa-dice-d6"></i> Rolar 1d${opcoes.length || 6} Aleatório
+          </button>
+        </div>
+      </div>
+    `;
+
+    const tabPane = document.createElement("div");
+    tabPane.className = "tab rb-evolucao-tab";
+    tabPane.dataset.group = "primary";
+    tabPane.dataset.tab = "rb-evolucao";
+    tabPane.innerHTML = `
+      <div style="padding: 8px 4px;">
+        <h2 style="margin-bottom: 6px;">Melhorias de Classe — ${itemClasse ? itemClasse.name : "Sem Classe"}</h2>
+        ${controlesClasseHtml}
+        <hr style="border-color: var(--rb-red); margin: 12px 0;" />
+        <h3>Evoluções Adquiridas (${evolucoesAdquiridas.length})</h3>
+        <div class="rb-evo-list">
+          ${listaAdquiridasHtml}
+        </div>
+      </div>
+    `;
+    sheetBody.appendChild(tabPane);
+
+    // Helper para ativar a aba Evolução visualmente e no controlador do Foundry
+    const ativarAbaEvolucao = () => {
+      const allTabLinks = Array.from(sheetTabs.querySelectorAll(".item[data-tab]"));
+      const allTabPanes = Array.from(sheetBody.querySelectorAll(".tab[data-tab]"));
+      allTabLinks.forEach(t => t.classList.remove("active"));
+      allTabPanes.forEach(p => p.classList.remove("active"));
+      tabLink.classList.add("active");
+      tabPane.classList.add("active");
+      if (app._tabs?.[0]) {
+        app._tabs[0].active = "rb-evolucao";
+      }
+    };
+
+    const btnEscolher = tabPane.querySelector("#rb-tab-evo-escolher");
+    const btnRolar = tabPane.querySelector("#rb-tab-evo-rolar");
+    const selectEl = tabPane.querySelector("#rb-tab-evo-select");
+
+    if (btnEscolher && selectEl) {
+      btnEscolher.addEventListener("click", async (ev) => {
+        ev.preventDefault();
+        const num = Number(selectEl.value);
+        const escolhida = opcoes.find(o => o.numero === num) || opcoes[0];
+        if (escolhida) {
+          app._rbManterAbaEvolucao = true;
+          await aplicarEvolucaoClasse(actor, itemClasse, escolhida, false);
+        }
+      });
+    }
+
+    if (btnRolar) {
+      btnRolar.addEventListener("click", async (ev) => {
+        ev.preventDefault();
+        const roll = await new Roll(`1d${opcoes.length}`).evaluate();
+        const sorteada = opcoes[roll.total - 1] || opcoes[0];
+        if (sorteada) {
+          app._rbManterAbaEvolucao = true;
+          await aplicarEvolucaoClasse(actor, itemClasse, sorteada, true);
+        }
+      });
+    }
+
+    tabPane.querySelectorAll(".rb-evo-del-btn").forEach(btnDel => {
+      btnDel.addEventListener("click", async (ev) => {
+        ev.preventDefault();
+        const itemId = btnDel.dataset.itemId;
+        if (itemId) {
+          app._rbManterAbaEvolucao = true;
+          await actor.deleteEmbeddedDocuments("Item", [itemId]);
+        }
+      });
     });
+
+    tabLink.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      app._rbManterAbaEvolucao = true;
+      ativarAbaEvolucao();
+    });
+
+    Array.from(sheetTabs.querySelectorAll(".item[data-tab]")).forEach(link => {
+      if (link === tabLink) return;
+      link.addEventListener("click", () => {
+        app._rbManterAbaEvolucao = false;
+        tabLink.classList.remove("active");
+        tabPane.classList.remove("active");
+      });
+    });
+
+    if (app._rbManterAbaEvolucao) {
+      ativarAbaEvolucao();
+    }
   }
 });
-// Cria automaticamente as macros oficiais do módulo no mundo do GM
+
+// ==========================================================================
+// ASSISTENTE PASSO A PASSO DE CRIAÇÃO DE REVOLUCIONÁRIO
+// ==========================================================================
+
+function converter3d6ParaModificador(soma) {
+  if (soma <= 4) return -3;
+  if (soma <= 6) return -2;
+  if (soma <= 8) return -1;
+  if (soma <= 12) return 0;
+  if (soma <= 14) return 1;
+  if (soma <= 16) return 2;
+  return 3;
+}
+
+async function rolarEmTabelaCompendio(...termos) {
+  const pack = game.packs.get("red-borg-ptbr.tabelas");
+  if (!pack) return null;
+  const index = await pack.getIndex();
+
+  const normalizar = (str) =>
+    (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+  const termosNorm = termos.map(normalizar);
+  const entrada = index.find(t => {
+    const nome = normalizar(t.name);
+    return termosNorm.some(termo => nome.includes(termo));
+  });
+  if (!entrada) return null;
+
+  const tabela = await pack.getDocument(entrada._id);
+  const draw = await tabela.draw({ displayChat: false });
+  const resultado = draw.results?.[0];
+  if (!resultado) return null;
+
+  let itemCompendio = null;
+  if (resultado.documentCollection && resultado.documentId) {
+    const itemPack = game.packs.get(resultado.documentCollection);
+    if (itemPack) {
+      itemCompendio = await itemPack.getDocument(resultado.documentId);
+    }
+  }
+
+  // Limpa tags HTML caso o resultado venha formatado
+  const rawTexto = resultado.text || resultado.name || resultado.description || itemCompendio?.name || "";
+  const temp = document.createElement("div");
+  temp.innerHTML = rawTexto;
+  const textoLimpo = temp.textContent.trim();
+
+  return {
+    texto: textoLimpo || "Item sorteado",
+    item: itemCompendio
+  };
+}
+
+class RedBorgAssistenteCriacao extends Application {
+  constructor(classesDisponiveis = []) {
+    super({
+      id: "rb-wizard-criacao",
+      title: "Assistente de Recrutamento — Passo a Passo",
+      width: 560,
+      height: "auto",
+      resizable: true
+    });
+
+    this.classesDisponiveis = classesDisponiveis;
+    const inicial = gerarNomeRevolucionario("aleatoria");
+
+    this.estado = {
+      etapa: 1,
+      nome: inicial.comAlcunha,
+      origem: "aleatoria",
+      incluirAlcunha: true,
+      classeId: classesDisponiveis[0]?.id || "",
+      semClasseBonusAttrs: ["strength", "toughness"],
+      atributos: {
+        strength: { dado: null, base: 0, bonusClasse: 0 },
+        agility: { dado: null, base: 0, bonusClasse: 0 },
+        presence: { dado: null, base: 0, bonusClasse: 0 },
+        toughness: { dado: null, base: 0, bonusClasse: 0 }
+      },
+      pvDado: null,
+      pvTotal: null,
+      fervorDado: null,
+      recursosDado: null,
+      equipamentos: {
+        arma: null,
+        armadura: null,
+        item1: null,
+        item2: null,
+        item3: null
+      },
+      tracos: {
+        personalidade: "",
+        cicatriz: "",
+        vicio: ""
+      }
+    };
+
+    this._aplicarBonusClasseSelecionada();
+  }
+
+  _getClasseAtual() {
+    return this.classesDisponiveis.find(c => c.id === this.estado.classeId) || null;
+  }
+
+  _isSemClasse() {
+    const cls = this._getClasseAtual();
+    if (!cls) return true;
+    const norm = cls.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return norm.includes("sem classe") || norm.includes("povo comum");
+  }
+
+  _aplicarBonusClasseSelecionada() {
+    const cls = this._getClasseAtual();
+    const ab = cls?.system?.abilities || {};
+    this.estado.atributos.strength.bonusClasse = Number(ab.strength?.value ?? ab.strength ?? 0);
+    this.estado.atributos.agility.bonusClasse = Number(ab.agility?.value ?? ab.agility ?? 0);
+    this.estado.atributos.presence.bonusClasse = Number(ab.presence?.value ?? ab.presence ?? 0);
+    this.estado.atributos.toughness.bonusClasse = Number(ab.toughness?.value ?? ab.toughness ?? 0);
+  }
+
+  _getFormulaClasse(campo, padrao) {
+    const cls = this._getClasseAtual();
+    const val = cls?.system?.[campo];
+    if (typeof val === "string" && val.trim()) return val.trim();
+    if (val && typeof val.die === "string" && val.die.trim()) return val.die.trim();
+    return padrao;
+  }
+
+  _renderInner() {
+    const e = this.estado;
+    const cls = this._getClasseAtual();
+    const semClasse = this._isSemClasse();
+
+    const etapasLabels = [
+      "1. Identidade & Classe",
+      "2. Atributos",
+      "3. PV & Recursos",
+      "4. Equipamento",
+      "5. Origem & Finalizar"
+    ];
+
+    const stepperHtml = `
+      <div class="rb-wiz-stepper">
+        ${etapasLabels.map((lbl, i) => `
+          <div class="rb-wiz-step ${e.etapa === i + 1 ? "active" : ""} ${e.etapa > i + 1 ? "done" : ""}" data-step="${i + 1}">
+            ${lbl}
+          </div>
+        `).join("")}
+      </div>
+    `;
+
+    let corpoHtml = "";
+
+    if (e.etapa === 1) {
+      const opcoesClasses = this.classesDisponiveis.map(c =>
+        `<option value="${c.id}" ${c.id === e.classeId ? "selected" : ""}>${c.name}</option>`
+      ).join("");
+
+      const descClasse = cls?.system?.description || "<p>Selecione uma classe para visualizar suas regras e equipamentos iniciais.</p>";
+
+      corpoHtml = `
+        <div class="rb-wiz-section">
+          <div class="rb-wiz-field">
+            <label>Nome do Revolucionário:</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="rb-wiz-nome" value="${e.nome.replace(/"/g, "&quot;")}" style="flex:1;" />
+              <button type="button" id="rb-wiz-sortear-nome" style="flex:0 0 auto; padding:0 10px;">
+                <i class="fas fa-dice"></i> Sortear
+              </button>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+            <select id="rb-wiz-origem" style="flex:1;">
+              <option value="aleatoria" ${e.origem === "aleatoria" ? "selected" : ""}>Origem Aleatória</option>
+              <option value="russa" ${e.origem === "russa" ? "selected" : ""}>Origem Russa</option>
+              <option value="italiana" ${e.origem === "italiana" ? "selected" : ""}>Origem Italiana</option>
+              <option value="francesa" ${e.origem === "francesa" ? "selected" : ""}>Origem Francesa</option>
+              <option value="brasileira" ${e.origem === "brasileira" ? "selected" : ""}>Origem Brasileira (Comum)</option>
+            </select>
+            <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size:13px;">
+              <input type="checkbox" id="rb-wiz-alcunha" ${e.incluirAlcunha ? "checked" : ""} />
+              Com alcunha
+            </label>
+          </div>
+
+          <div class="rb-wiz-field">
+            <label>Classe Revolucionária:</label>
+            <select id="rb-wiz-classe" style="width:100%; height:34px;">
+              ${opcoesClasses}
+            </select>
+          </div>
+
+          <div class="rb-wiz-class-preview">
+            ${descClasse}
+          </div>
+        </div>
+      `;
+    } else if (e.etapa === 2) {
+      const listaAttrs = [
+        { key: "strength", sigla: "FOR", nome: "Força" },
+        { key: "agility", sigla: "AGI", nome: "Agilidade" },
+        { key: "presence", sigla: "PRE", nome: "Presença" },
+        { key: "toughness", sigla: "VIG", nome: "Vigor" }
+      ];
+
+      const avisoSemClasse = semClasse
+        ? `<div class="rb-wiz-tip">
+            <strong>Regra do Povo Comum (Sem Classe):</strong> Escolha 2 atributos abaixo para rolar <strong>4d6 (descartando o menor)</strong> em vez de 3d6:
+            <div style="display:flex; gap:12px; margin-top:6px;">
+              ${listaAttrs.map(a => `
+                <label style="display:flex; align-items:center; gap:4px; cursor:pointer;">
+                  <input type="checkbox" class="rb-wiz-4d6-check" value="${a.key}" ${e.semClasseBonusAttrs.includes(a.key) ? "checked" : ""} />
+                  ${a.sigla}
+                </label>
+              `).join("")}
+            </div>
+          </div>`
+        : `<p style="font-size:13px; opacity:0.9;">Role <strong>3d6</strong> para cada atributo. Os modificadores da classe <strong>${cls?.name || ""}</strong> já são somados automaticamente.</p>`;
+
+      corpoHtml = `
+        <div class="rb-wiz-section">
+          ${avisoSemClasse}
+          <div style="margin: 8px 0; text-align:right;">
+            <button type="button" id="rb-wiz-rolar-todos-attrs">
+              <i class="fas fa-dice"></i> Rolar Todos os Atributos
+            </button>
+          </div>
+          <div class="rb-wiz-attr-grid">
+            ${listaAttrs.map(a => {
+        const st = e.atributos[a.key];
+        const finalVal = st.dado !== null ? st.base + st.bonusClasse : "—";
+        const formula = semClasse && e.semClasseBonusAttrs.includes(a.key) ? "4d6kh3" : "3d6";
+        return `
+                <div class="rb-wiz-attr-card">
+                  <div class="rb-wiz-attr-title">${a.sigla} — ${a.nome}</div>
+                  <div class="rb-wiz-attr-val">${finalVal !== "—" && finalVal >= 0 ? `+${finalVal}` : finalVal}</div>
+                  <div class="rb-wiz-attr-sub">
+                    ${st.dado !== null ? `Dado (${formula}): ${st.dado} → Base ${st.base >= 0 ? `+${st.base}` : st.base} | Classe ${st.bonusClasse >= 0 ? `+${st.bonusClasse}` : st.bonusClasse}` : `Fórmula: ${formula}`}
+                  </div>
+                  <button type="button" class="rb-wiz-rolar-attr" data-attr="${a.key}">
+                    <i class="fas fa-dice-d6"></i> Rolar ${formula}
+                  </button>
+                </div>
+              `;
+      }).join("")}
+          </div>
+        </div>
+      `;
+    } else if (e.etapa === 3) {
+      const vigFinal = e.atributos.toughness.base + e.atributos.toughness.bonusClasse;
+      const formulaPv = this._getFormulaClasse("hitPoints", "1d8");
+      const formulaFervor = this._getFormulaClasse("omens", "1d2");
+      const formulaRecursos = this._getFormulaClasse("silver", "2d6*10");
+
+      corpoHtml = `
+        <div class="rb-wiz-section">
+          <div class="rb-wiz-stat-row">
+            <div>
+              <strong>Pontos de Vida (PV):</strong> ${formulaPv} + Vigor (${vigFinal >= 0 ? `+${vigFinal}` : vigFinal}) [mínimo 1]
+              <div style="font-size:13px; color:var(--rb-gold);">
+                ${e.pvTotal !== null ? `Rolado: ${e.pvDado} → <strong>${e.pvTotal} PV</strong>` : "Ainda não rolado"}
+              </div>
+            </div>
+            <button type="button" id="rb-wiz-rolar-pv"><i class="fas fa-heart"></i> Rolar PV</button>
+          </div>
+
+          <div class="rb-wiz-stat-row">
+            <div>
+              <strong>Pontos de Fervor:</strong> ${formulaFervor}
+              <div style="font-size:13px; color:var(--rb-gold);">
+                ${e.fervorDado !== null ? `Resultado: <strong>${e.fervorDado}</strong>` : "Ainda não rolado"}
+              </div>
+            </div>
+            <button type="button" id="rb-wiz-rolar-fervor"><i class="fas fa-fire"></i> Rolar Fervor</button>
+          </div>
+
+          <div class="rb-wiz-stat-row">
+            <div>
+              <strong>Recursos Iniciais:</strong> ${formulaRecursos}
+              <div style="font-size:13px; color:var(--rb-gold);">
+                ${e.recursosDado !== null ? `Resultado: <strong>${e.recursosDado}</strong>` : "Ainda não rolado"}
+              </div>
+            </div>
+            <button type="button" id="rb-wiz-rolar-recursos"><i class="fas fa-coins"></i> Rolar Recursos</button>
+          </div>
+
+          <div style="margin-top:10px; text-align:right;">
+            <button type="button" id="rb-wiz-rolar-tudo-st"><i class="fas fa-dice"></i> Rolar Todos os Status</button>
+          </div>
+        </div>
+      `;
+    } else if (e.etapa === 4) {
+      const slots = [
+        { key: "arma", label: "Arma Inicial" },
+        { key: "armadura", label: "Proteção / Armadura" },
+        { key: "item1", label: "Ferramentas Modernas" },
+        { key: "item2", label: "Sobrevivência Moderna" },
+        { key: "item3", label: "Itens de Luxo Modernos" }
+      ];
+
+      corpoHtml = `
+        <div class="rb-wiz-section">
+          <div style="margin-bottom:8px; text-align:right;">
+            <button type="button" id="rb-wiz-rolar-todos-eq">
+              <i class="fas fa-boxes"></i> Sortear Todo o Equipamento
+            </button>
+          </div>
+          ${slots.map(s => `
+            <div class="rb-wiz-stat-row">
+              <div style="flex:1; padding-right:8px;">
+                <strong>${s.label}:</strong>
+                <div style="font-size:13px; color:var(--rb-gold);">
+                  ${e.equipamentos[s.key]?.texto || "Nenhum item sorteado"}
+                </div>
+              </div>
+              <button type="button" class="rb-wiz-rolar-eq" data-slot="${s.key}">
+                <i class="fas fa-dice"></i> Sortear
+              </button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else if (e.etapa === 5) {
+      corpoHtml = `
+        <div class="rb-wiz-section">
+          <div style="margin-bottom:8px; text-align:right;">
+            <button type="button" id="rb-wiz-rolar-tracos">
+              <i class="fas fa-theater-masks"></i> Sortear Traços, Cicatrizes e Vícios
+            </button>
+          </div>
+
+          <div class="rb-wiz-field">
+            <label>Traço de Personalidade:</label>
+            <input type="text" id="rb-wiz-traco-pers" value="${e.tracos.personalidade.replace(/"/g, "&quot;")}" style="width:100%;" />
+          </div>
+          <div class="rb-wiz-field">
+            <label>Cicatriz / Corpo Quebrado:</label>
+            <input type="text" id="rb-wiz-traco-cic" value="${e.tracos.cicatriz.replace(/"/g, "&quot;")}" style="width:100%;" />
+          </div>
+          <div class="rb-wiz-field">
+            <label>Vício / Hábito:</label>
+            <input type="text" id="rb-wiz-traco-vic" value="${e.tracos.vicio.replace(/"/g, "&quot;")}" style="width:100%;" />
+          </div>
+
+          <div class="rb-wiz-summary">
+            <strong>Resumo do Camarada:</strong> ${e.nome} (${cls?.name || "Sem Classe"}) —
+            PV: ${e.pvTotal ?? 1} | Fervor: ${e.fervorDado ?? 1} | Recursos: ${e.recursosDado ?? 0}
+          </div>
+        </div>
+      `;
+    }
+
+    const rodapeHtml = `
+      <div class="rb-wiz-footer">
+        <button type="button" id="rb-wiz-voltar" ${e.etapa === 1 ? "disabled" : ""}>
+          <i class="fas fa-arrow-left"></i> Anterior
+        </button>
+        ${e.etapa < 5
+        ? `<button type="button" id="rb-wiz-avancar">Próximo <i class="fas fa-arrow-right"></i></button>`
+        : `<button type="button" id="rb-wiz-concluir" style="background:var(--rb-gold) !important; color:#111 !important; font-weight:bold;">
+              <i class="fas fa-check-circle"></i> Criar Ficha do Revolucionário
+            </button>`
+      }
+      </div>
+    `;
+
+    return $(`<div class="rb-wizard-container">${stepperHtml}${corpoHtml}${rodapeHtml}</div>`);
+  }
+
+  activateListeners(html) {
+    super.activateListeners(html);
+    const el = html[0];
+    if (!el) return;
+
+    // Navegação direta pelas abas do stepper
+    el.querySelectorAll(".rb-wiz-step").forEach(st => {
+      st.addEventListener("click", () => {
+        this.estado.etapa = Number(st.dataset.step);
+        this.render(true);
+      });
+    });
+
+    // Etapa 1 listeners
+    const nomeInput = el.querySelector("#rb-wiz-nome");
+    if (nomeInput) {
+      nomeInput.addEventListener("input", (ev) => { this.estado.nome = ev.target.value; });
+    }
+    const origemSel = el.querySelector("#rb-wiz-origem");
+    if (origemSel) {
+      origemSel.addEventListener("change", (ev) => { this.estado.origem = ev.target.value; });
+    }
+    const alcunhaChk = el.querySelector("#rb-wiz-alcunha");
+    if (alcunhaChk) {
+      alcunhaChk.addEventListener("change", (ev) => { this.estado.incluirAlcunha = ev.target.checked; });
+    }
+    const btnSortearNome = el.querySelector("#rb-wiz-sortear-nome");
+    if (btnSortearNome) {
+      btnSortearNome.addEventListener("click", () => {
+        const res = gerarNomeRevolucionario(this.estado.origem);
+        this.estado.nome = this.estado.incluirAlcunha ? res.comAlcunha : res.nomeCompleto;
+        this.render(true);
+      });
+    }
+    const classeSel = el.querySelector("#rb-wiz-classe");
+    if (classeSel) {
+      classeSel.addEventListener("change", (ev) => {
+        this.estado.classeId = ev.target.value;
+        this._aplicarBonusClasseSelecionada();
+        this.render(true);
+      });
+    }
+
+    // Etapa 2 listeners (Atributos)
+    el.querySelectorAll(".rb-wiz-4d6-check").forEach(chk => {
+      chk.addEventListener("change", () => {
+        const marcados = Array.from(el.querySelectorAll(".rb-wiz-4d6-check:checked")).map(c => c.value);
+        if (marcados.length > 2) {
+          chk.checked = false;
+          ui.notifications.warn("Escolha no máximo 2 atributos para rolar 4d6.");
+          return;
+        }
+        this.estado.semClasseBonusAttrs = marcados;
+      });
+    });
+
+    const rolarAtributo = async (key) => {
+      const formula = this._isSemClasse() && this.estado.semClasseBonusAttrs.includes(key) ? "4d6kh3" : "3d6";
+      const roll = await new Roll(formula).evaluate();
+      this.estado.atributos[key].dado = roll.total;
+      this.estado.atributos[key].base = converter3d6ParaModificador(roll.total);
+    };
+
+    el.querySelectorAll(".rb-wiz-rolar-attr").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        await rolarAtributo(btn.dataset.attr);
+        this.render(true);
+      });
+    });
+
+    const btnTodosAttrs = el.querySelector("#rb-wiz-rolar-todos-attrs");
+    if (btnTodosAttrs) {
+      btnTodosAttrs.addEventListener("click", async () => {
+        for (const k of ["strength", "agility", "presence", "toughness"]) {
+          await rolarAtributo(k);
+        }
+        this.render(true);
+      });
+    }
+
+    // Etapa 3 listeners (PV, Fervor, Recursos)
+    const rolarPv = async () => {
+      const formula = this._getFormulaClasse("hitPoints", "1d8");
+      const roll = await new Roll(formula).evaluate();
+      const vig = this.estado.atributos.toughness.base + this.estado.atributos.toughness.bonusClasse;
+      this.estado.pvDado = roll.total;
+      this.estado.pvTotal = Math.max(1, roll.total + vig);
+    };
+    const rolarFervor = async () => {
+      const formula = this._getFormulaClasse("omens", "1d2");
+      const roll = await new Roll(formula).evaluate();
+      this.estado.fervorDado = roll.total;
+    };
+    const rolarRecursos = async () => {
+      const formula = this._getFormulaClasse("silver", "2d6*10");
+      const roll = await new Roll(formula).evaluate();
+      this.estado.recursosDado = roll.total;
+    };
+
+    el.querySelector("#rb-wiz-rolar-pv")?.addEventListener("click", async () => { await rolarPv(); this.render(true); });
+    el.querySelector("#rb-wiz-rolar-fervor")?.addEventListener("click", async () => { await rolarFervor(); this.render(true); });
+    el.querySelector("#rb-wiz-rolar-recursos")?.addEventListener("click", async () => { await rolarRecursos(); this.render(true); });
+    el.querySelector("#rb-wiz-rolar-tudo-st")?.addEventListener("click", async () => {
+      await rolarPv();
+      await rolarFervor();
+      await rolarRecursos();
+      this.render(true);
+    });
+
+    // Etapa 4 listeners (Equipamentos)
+    const mapaTabelasEq = {
+      arma: ["armas iniciais", "armas"],
+      armadura: ["proteções modernas", "armaduras iniciais", "armaduras"],
+      item1: ["ferramentas modernas", "equipamento inicial 1"],
+      item2: ["sobrevivência moderna", "equipamento inicial 2"],
+      item3: ["itens de luxo modernos", "equipamento inicial 3"]
+    };
+
+    const sortearSlotEq = async (slot) => {
+      const termos = mapaTabelasEq[slot] || [];
+      const res = await rolarEmTabelaCompendio(...termos);
+      if (res) {
+        this.estado.equipamentos[slot] = res;
+      } else {
+        ui.notifications.warn(`Tabela não encontrada no compêndio para: ${slot}`);
+      }
+    };
+
+    el.querySelectorAll(".rb-wiz-rolar-eq").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        await sortearSlotEq(btn.dataset.slot);
+        this.render(true);
+      });
+    });
+
+    el.querySelector("#rb-wiz-rolar-todos-eq")?.addEventListener("click", async () => {
+      for (const s of Object.keys(mapaTabelasEq)) {
+        await sortearSlotEq(s);
+      }
+      this.render(true);
+    });
+
+    // Etapa 5 listeners (Traços e Criação Final)
+    el.querySelector("#rb-wiz-traco-pers")?.addEventListener("input", ev => { this.estado.tracos.personalidade = ev.target.value; });
+    el.querySelector("#rb-wiz-traco-cic")?.addEventListener("input", ev => { this.estado.tracos.cicatriz = ev.target.value; });
+    el.querySelector("#rb-wiz-traco-vic")?.addEventListener("input", ev => { this.estado.tracos.vicio = ev.target.value; });
+
+    el.querySelector("#rb-wiz-rolar-tracos")?.addEventListener("click", async () => {
+      const p = await rolarEmTabelaCompendio("traco", "personalidade", "caracteristica", "peculiaridade");
+      const c = await rolarEmTabelaCompendio("cicatriz", "corpo", "ferimento", "quebrado", "marca");
+      const v = await rolarEmTabelaCompendio("vicio", "habito", "mania", "defeito");
+
+      if (p) this.estado.tracos.personalidade = p.texto;
+      if (c) this.estado.tracos.cicatriz = c.texto;
+      if (v) this.estado.tracos.vicio = v.texto;
+
+      if (!p && !c && !v) {
+        ui.notifications.warn("Nenhuma tabela de Traços/Cicatrizes/Vícios encontrada no compêndio.");
+      }
+      this.render(true);
+    });
+
+    // Botões Voltar / Avançar / Concluir
+    el.querySelector("#rb-wiz-voltar")?.addEventListener("click", () => {
+      if (this.estado.etapa > 1) {
+        this.estado.etapa--;
+        this.render(true);
+      }
+    });
+
+    el.querySelector("#rb-wiz-avancar")?.addEventListener("click", () => {
+      if (this.estado.etapa < 5) {
+        this.estado.etapa++;
+        this.render(true);
+      }
+    });
+
+    el.querySelector("#rb-wiz-concluir")?.addEventListener("click", async () => {
+      await this._criarPersonagemFinal();
+    });
+  }
+
+  async _criarPersonagemFinal() {
+    const e = this.estado;
+    const cls = this._getClasseAtual();
+
+    const forVal = e.atributos.strength.base + e.atributos.strength.bonusClasse;
+    const agiVal = e.atributos.agility.base + e.atributos.agility.bonusClasse;
+    const preVal = e.atributos.presence.base + e.atributos.presence.bonusClasse;
+    const vigVal = e.atributos.toughness.base + e.atributos.toughness.bonusClasse;
+    const pv = e.pvTotal ?? Math.max(1, 4 + vigVal);
+    const fervor = e.fervorDado ?? 1;
+    const recursos = e.recursosDado ?? 0;
+
+    const bioHtml = `
+      <p><strong>Traço:</strong> ${e.tracos.personalidade || "—"}</p>
+      <p><strong>Cicatriz:</strong> ${e.tracos.cicatriz || "—"}</p>
+      <p><strong>Vício:</strong> ${e.tracos.vicio || "—"}</p>
+    `;
+
+    const actor = await Actor.create({
+      name: e.nome || "Camarada Revolucionário",
+      type: "character",
+      img: cls?.img || "icons/svg/mystery-man.svg",
+      prototypeToken: {
+        name: e.nome || "Camarada Revolucionário"
+      },
+      system: {
+        abilities: {
+          strength: { value: forVal },
+          agility: { value: agiVal },
+          presence: { value: preVal },
+          toughness: { value: vigVal }
+        },
+        hp: { value: pv, max: pv },
+        omens: { value: fervor, max: fervor },
+        silver: recursos,
+        biography: bioHtml
+      }
+    });
+
+    const itensParaCriar = [];
+    if (cls) {
+      itensParaCriar.push(cls.toObject());
+    }
+
+    for (const eq of Object.values(e.equipamentos)) {
+      if (!eq) continue;
+      if (eq.item) {
+        const obj = eq.item.toObject();
+        if (obj.type === "weapon" || obj.type === "armor") {
+          obj.system = obj.system || {};
+          obj.system.equipped = true;
+        }
+        itensParaCriar.push(obj);
+      } else if (eq.texto) {
+        itensParaCriar.push({
+          name: eq.texto,
+          type: "misc",
+          img: "icons/sundries/misc/box-wood-brown.webp"
+        });
+      }
+    }
+
+    if (itensParaCriar.length > 0) {
+      await actor.createEmbeddedDocuments("Item", itensParaCriar);
+    }
+
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content: `
+        <div class="roll-card">
+          <div class="card-title">NOVO CAMARADA RECRUTADO!</div>
+          <div class="dr-modifier" style="font-size:14px;">${cls?.name || "Sem Classe"}</div>
+          <div class="roll-row" style="font-size:15px; padding:8px;">
+            <strong>${actor.name}</strong><br/>
+            FOR ${forVal >= 0 ? `+${forVal}` : forVal} | AGI ${agiVal >= 0 ? `+${agiVal}` : agiVal} |
+            PRE ${preVal >= 0 ? `+${preVal}` : preVal} | VIG ${vigVal >= 0 ? `+${vigVal}` : vigVal}<br/>
+            PV: <strong>${pv}</strong> | Fervor: <strong>${fervor}</strong> | Recursos: <strong>${recursos}</strong>
+          </div>
+        </div>
+      `
+    });
+
+    this.close();
+    actor.sheet.render(true);
+  }
+}
+
+// ==========================================================================
+// MACROS AUTOMÁTICAS DO MÓDULO
+// ==========================================================================
+
 async function garantirMacrosRedBorg() {
   if (!game.user.isGM) return;
 
@@ -257,6 +1630,13 @@ async function garantirMacrosRedBorg() {
       img: "icons/sundries/documents/document-official-seal.webp",
       command: "game.redborg.abrirGeradorNomes();",
       slot: 2
+    },
+    {
+      name: "Assistente de Criação de Revolucionário",
+      type: "script",
+      img: "icons/sundries/documents/document-sealed-red-tan.webp",
+      command: "game.redborg.abrirAssistenteCriacao();",
+      slot: 3
     }
   ];
 
@@ -279,14 +1659,41 @@ async function garantirMacrosRedBorg() {
   }
 }
 
-// Inicialização principal quando o Foundry estiver pronto
+// ==========================================================================
+// INICIALIZAÇÃO PRINCIPAL (HOOK READY)
+// ==========================================================================
+
 Hooks.once("ready", async () => {
   console.log("Red Borg PT-BR | Inicializando módulo...");
+
+  // Opção de acessibilidade/leitura: alternar entre fontes temáticas e fontes padrão limpas
+  const aplicarPreferenciaFontes = (usarPadrao) => {
+    document.body.classList.toggle("rb-clean-fonts", Boolean(usarPadrao));
+  };
+
+  game.settings.register("red-borg-ptbr", "usarFontesPadrao", {
+    name: "Usar fontes padrão de alta legibilidade",
+    hint: "Substitui as fontes estilizadas do Red Borg (Snowstorm / Stencil) por fontes limpas padrão do Foundry VTT para facilitar a leitura.",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: false,
+    onChange: (valor) => aplicarPreferenciaFontes(valor)
+  });
+
+  aplicarPreferenciaFontes(game.settings.get("red-borg-ptbr", "usarFontesPadrao"));
 
   atualizarBotoesDiretorioAtores();
 
   game.redborg = game.redborg || {};
   game.redborg.gerarNome = gerarNomeRevolucionario;
+
+  game.redborg.abrirAssistenteCriacao = async () => {
+    const classesPack = game.packs.get("red-borg-ptbr.classes");
+    const docs = classesPack ? await classesPack.getDocuments() : [];
+    docs.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+    new RedBorgAssistenteCriacao(docs).render(true);
+  };
 
   // Macro 1: Como vai a Revolução?
   game.redborg.rolarAndamentoRevolucao = () => {
@@ -358,7 +1765,7 @@ Hooks.once("ready", async () => {
     }).render(true);
   };
 
-  // Macro 2 e Botão "Nome": Gerador de Nomes Revolucionários
+  // Macro 2: Gerador de Nomes Revolucionários
   game.redborg.abrirGeradorNomes = (actorIdPreferido = null) => {
     const atoresPersonagens = game.actors.filter(a => a.type === "character" || a.type === "scvm" || a.isOwner);
     const tokenSelecionado = canvas?.tokens?.controlled?.[0]?.actor;
@@ -446,7 +1853,7 @@ Hooks.once("ready", async () => {
   const factory = CONFIG.MB?.scvmFactory;
   if (!factory) return;
 
-  // 1. Busca AUTOMATICAMENTE todas as classes dentro do compêndio "red-borg-ptbr.classes"
+  // Carrega automaticamente todas as classes do compêndio "red-borg-ptbr.classes"
   let redBorgClasses = [];
   const classesPack = game.packs.get("red-borg-ptbr.classes");
   if (classesPack) {
@@ -468,7 +1875,7 @@ Hooks.once("ready", async () => {
     await game.settings.set("morkborg", "lastScvmfactorySelection", redBorgClasses);
   }
 
-  // 2. Vincula automaticamente as tabelas do compêndio "red-borg-ptbr.tabelas" pelo nome
+  // Vincula automaticamente as tabelas do compêndio pelo nome
   const tabelasPack = game.packs.get("red-borg-ptbr.tabelas");
   const tabelasIndex = tabelasPack ? await tabelasPack.getIndex() : [];
 
@@ -482,27 +1889,15 @@ Hooks.once("ready", async () => {
 
   factory.foodItem = null;
   factory.waterItem = null;
-// No bloco de vinculação de tabelas dentro do ready:
   factory.namesTable = buscarTabelaUuid("nomes revolucionários", "gerador de nomes");
   factory.startingWeaponTable = buscarTabelaUuid("armas iniciais", "armas");
-  factory.startingArmorTable = buscarTabelaUuid("armaduras iniciais", "armaduras", "proteç");
-  factory.startingEquipmentTable1 = buscarTabelaUuid("equipamento inicial 1", "equipamentos 1", "mochila");
-  factory.startingEquipmentTable2 = buscarTabelaUuid("equipamento inicial 2", "equipamentos 2", "ferramentas");
-  factory.startingEquipmentTable3 = buscarTabelaUuid("equipamento inicial 3", "equipamentos 3", "suprimentos");
+  factory.startingArmorTable = buscarTabelaUuid("proteções modernas", "armaduras iniciais", "armaduras");
+  factory.startingEquipmentTable1 = buscarTabelaUuid("ferramentas modernas", "equipamento inicial 1");
+  factory.startingEquipmentTable2 = buscarTabelaUuid("sobrevivência moderna", "equipamento inicial 2");
+  factory.startingEquipmentTable3 = buscarTabelaUuid("itens de luxo modernos", "equipamento inicial 3");
   factory.terribleTraitsTable = buscarTabelaUuid("traços", "personalidade");
   factory.brokenBodiesTable = buscarTabelaUuid("cicatrizes", "corpos", "ferimentos");
   factory.badHabitsTable = buscarTabelaUuid("vícios", "hábitos");
 
-  console.log("Red Borg PT-BR | Classes e Tabelas vinculadas automaticamente:", {
-    classes: redBorgClasses.length,
-    nomes: factory.namesTable,
-    armas: factory.startingWeaponTable,
-    armaduras: factory.startingArmorTable,
-    equip1: factory.startingEquipmentTable1,
-    equip2: factory.startingEquipmentTable2,
-    equip3: factory.startingEquipmentTable3,
-    traços: factory.terribleTraitsTable,
-    corpos: factory.brokenBodiesTable,
-    hábitos: factory.badHabitsTable
-  });
+  console.log("Red Borg PT-BR | Módulo carregado com sucesso!");
 });
