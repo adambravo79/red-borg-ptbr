@@ -432,19 +432,15 @@
 }
 
 /* ==========================================================================
-   11. JANELA DE RECRUTAMENTO (#scvmfactory) — DROPDOWN LIMPO
+   11. JANELA DE RECRUTAMENTO RÁPIDO — DROPDOWN LIMPO
    ========================================================================== */
 
-#scvmfactory {
-  width: 460px !important;
+.rb-recrutamento-dialog {
+  width: 440px !important;
   max-width: 92vw !important;
 }
 
-#scvmfactory .rb-hidden-class-grid {
-  display: none !important;
-}
-
-#scvmfactory .rb-factory-dropdown-wrap {
+.rb-recrutamento-dialog .rb-factory-dropdown-wrap {
   margin: 10px 0 14px 0 !important;
   padding: 10px !important;
   background: rgba(200, 16, 46, 0.1) !important;
@@ -452,7 +448,7 @@
   text-align: left !important;
 }
 
-#scvmfactory #rb-factory-class-select {
+.rb-recrutamento-dialog #rb-factory-class-select {
   background: var(--rb-black) !important;
   color: var(--rb-cream) !important;
   border: 1px solid var(--rb-red) !important;
@@ -462,13 +458,13 @@
   height: 36px !important;
 }
 
-#scvmfactory #rb-factory-class-select option {
+.rb-recrutamento-dialog #rb-factory-class-select option {
   background: var(--rb-black) !important;
   color: var(--rb-cream) !important;
 }
 
-body.rb-clean-fonts #scvmfactory #rb-factory-class-select,
-body.rb-clean-fonts #scvmfactory #rb-factory-class-select option {
+body.rb-clean-fonts .rb-recrutamento-dialog #rb-factory-class-select,
+body.rb-clean-fonts .rb-recrutamento-dialog #rb-factory-class-select option {
   font-family: "Signika", sans-serif !important;
 }
 

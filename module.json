@@ -1,7 +1,7 @@
 {
   "id": "red-borg-ptbr",
   "title": "Red Borg — Edição Brasileira (PT-BR) + Code Red: Uprising",
-  "description": "Adaptação completa, tradução e compêndios de Red Borg e do suplemento Code Red: Uprising para o sistema Mörk Borg no Foundry VTT, incluindo classes revolucionárias, itens modernos do séc. XXI, regras de hacking, gerador de nomes e identidade visual oficial.",
+  "description": "Adaptação completa, tradução e compêndios de Red Borg e do suplemento Code Red: Uprising para o sistema Mörk Borg no Foundry VTT, incluindo classes revolucionárias, itens modernos do séc. XXI, regras de hacking, gerador de nomes, assistente de criação e identidade visual oficial.",
   "version": "1.1.0",
   "compatibility": {
     "minimum": "12",
@@ -56,34 +56,26 @@
       "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
     },
     {
-      "name": "cantos-simbolos",
-      "label": "Red Borg: Cantos e Símbolos",
-      "path": "packs/cantos-simbolos",
+      "name": "medalhas-simbolos",
+      "label": "Red Borg: Medalhas, Cantos e Símbolos",
+      "path": "packs/medalhas-simbolos",
       "type": "Item",
       "system": "morkborg",
       "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
+    },
+    {
+      "name": "pnjs",
+      "label": "Red Borg: Forças do Regime e PNJs",
+      "path": "packs/pnjs",
+      "type": "Actor",
+      "system": "morkborg",
+      "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
     },
     {
       "name": "tabelas",
       "label": "Red Borg: Tabelas da Revolução",
       "path": "packs/tabelas",
       "type": "RollTable",
-      "system": "morkborg",
-      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
-    },
-    {
-      "name": "inimigos",
-      "label": "Red Borg: Forças do Regime e Inimigos",
-      "path": "packs/inimigos",
-      "type": "Actor",
-      "system": "morkborg",
-      "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
-    },
-    {
-      "name": "regras",
-      "label": "Red Borg: Regras, Cenário e Hacking",
-      "path": "packs/regras",
-      "type": "JournalEntry",
       "system": "morkborg",
       "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
     }
@@ -96,10 +88,9 @@
       "packs": [
         "classes",
         "equipamentos",
-        "cantos-simbolos",
-        "tabelas",
-        "inimigos",
-        "regras"
+        "medalhas-simbolos",
+        "pnjs",
+        "tabelas"
       ]
     }
   ],

@@ -1,3 +1,5 @@
-2026/12/06-16:24:04.919884 70e75f7fe6c0 Recovering log #12
-2026/12/06-16:24:04.932606 70e75f7fe6c0 Delete type=3 #11
-2026/12/06-16:24:04.932659 70e75f7fe6c0 Delete type=0 #12
+2026/12/08-13:13:08.633 aaa0 Recovering log #14
+2026/12/08-13:13:08.634 aaa0 Level-0 table #16: started
+2026/12/08-13:13:08.636 aaa0 Level-0 table #16: 3491 bytes OK
+2026/12/08-13:13:08.639 aaa0 Delete type=0 #14
+2026/12/08-13:13:08.639 aaa0 Delete type=3 #13

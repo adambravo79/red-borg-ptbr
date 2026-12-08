@@ -460,26 +460,33 @@ function atualizarBotoesDiretorioAtores(rootElement) {
     parent.style.display = "flex";
     parent.style.flexWrap = "wrap";
     parent.style.gap = "4px";
-    btnScum.style.flex = "1";
+    parent.style.width = "100%";
   }
 
+  // Linha 1 (100%): Assistente
   const btnAssistente = document.createElement("button");
   btnAssistente.type = "button";
   btnAssistente.className = "rb-assistente-dir-btn";
   btnAssistente.title = "Criar Revolucionário Passo a Passo";
-  btnAssistente.style.flex = "2";
-  btnAssistente.innerHTML = '<i class="fas fa-fist-raised"></i> Assistente';
+  btnAssistente.style.flex = "1 1 100%";
+  btnAssistente.style.width = "100%";
+  btnAssistente.innerHTML = '<i class="fas fa-fist-raised"></i> Assistente de Criação';
   btnAssistente.addEventListener("click", (ev) => {
     ev.preventDefault();
     ev.stopPropagation();
     game.redborg?.abrirAssistenteCriacao();
   });
 
+  // Linha 2 (50% / 50%): Rápido e Nome
+  btnScum.style.flex = "1 1 calc(50% - 2px)";
+  btnScum.style.minWidth = "0";
+
   const btnNome = document.createElement("button");
   btnNome.type = "button";
   btnNome.className = "rb-gerar-nome-dir-btn";
   btnNome.title = "Sortear Nome Revolucionário";
-  btnNome.style.flex = "1";
+  btnNome.style.flex = "1 1 calc(50% - 2px)";
+  btnNome.style.minWidth = "0";
   btnNome.innerHTML = '<i class="fas fa-id-card"></i> Nome';
   btnNome.addEventListener("click", (ev) => {
     ev.preventDefault();
@@ -514,8 +521,107 @@ Hooks.on("preCreateActor", (actor, data) => {
 });
 
 // ==========================================================================
-// TRADUÇÃO DE DIÁLOGOS & DROPDOWN DEFINITIVO NO #scvmfactory
+// TRADUÇÃO DE DIÁLOGOS & DROPDOWN DEFINITIVO NO SCVM FACTORY (RÁPIDO)
 // ==========================================================================
+
+function transformarScvmFactoryEmDropdown(factoryEl, app = null) {
+  if (!factoryEl || factoryEl.dataset.rbDropdownReady) return;
+  if (!factoryEl.textContent.includes("Escolher entre as Classes")) return;
+
+  const checkboxes = Array.from(factoryEl.querySelectorAll('input[type="checkbox"]'));
+  if (checkboxes.length === 0) return;
+
+  factoryEl.dataset.rbDropdownReady = "true";
+  factoryEl.classList.add("rb-recrutamento-dialog");
+
+  const apelidosCurtos = {
+    "sufragista da revolucao": "Sufragista",
+    "burocrata do partido": "Burocrata",
+    "artista de mente aberta": "Artista",
+    "sem classe (povo comum)": "Sem Classe (Povo Comum)"
+  };
+
+  const itensClasses = [];
+  const nomesVistos = new Set();
+
+  checkboxes.forEach((cb, idx) => {
+    let nomeOriginal = "";
+    const labelFor = cb.id ? factoryEl.querySelector(`label[for="${cb.id}"]`) : null;
+    if (labelFor) {
+      nomeOriginal = labelFor.textContent.trim();
+    } else if (cb.nextElementSibling) {
+      nomeOriginal = cb.nextElementSibling.textContent.trim();
+    } else if (cb.parentElement) {
+      nomeOriginal = cb.parentElement.textContent.trim();
+    }
+
+    if (!nomeOriginal) return;
+
+    const chaveNorm = nomeOriginal
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+
+    if (nomesVistos.has(chaveNorm)) {
+      const existente = itensClasses.find(i => i.chaveNorm === chaveNorm);
+      if (existente) existente.cbs.push(cb);
+      return;
+    }
+
+    nomesVistos.add(chaveNorm);
+    const nomeExibicao = apelidosCurtos[chaveNorm] || nomeOriginal;
+    itensClasses.push({ cbs: [cb], nomeExibicao, chaveNorm, idx });
+  });
+
+  const contentArea = factoryEl.querySelector(".dialog-content") || factoryEl.querySelector(".window-content") || factoryEl;
+
+  Array.from(contentArea.children).forEach(child => {
+    const txt = child.textContent || "";
+    if (txt.includes("Escolher entre as Classes")) return;
+    if (child.classList.contains("dialog-buttons")) return;
+    child.style.display = "none";
+  });
+
+  const dropdownBox = document.createElement("div");
+  dropdownBox.className = "rb-factory-dropdown-wrap";
+  dropdownBox.innerHTML = `
+    <label for="rb-factory-class-select" style="display:block; font-weight:bold; margin-bottom:6px; font-size:15px;">
+      Classe do Revolucionário:
+    </label>
+    <select id="rb-factory-class-select" style="width:100%; height:36px; padding:4px 8px;">
+      <option value="all" selected>🎲 Aleatória (Qualquer Classe)</option>
+      ${itensClasses.map(item => `<option value="${item.idx}">${item.nomeExibicao}</option>`).join("")}
+    </select>
+  `;
+
+  const tituloH2 = Array.from(contentArea.querySelectorAll("h1, h2, h3")).find(h => h.textContent.includes("Escolher entre as Classes"));
+  if (tituloH2 && tituloH2.parentNode) {
+    tituloH2.insertAdjacentElement("afterend", dropdownBox);
+  } else {
+    contentArea.prepend(dropdownBox);
+  }
+
+  const selectEl = dropdownBox.querySelector("#rb-factory-class-select");
+  const sincronizarCheckboxes = () => {
+    const val = selectEl.value;
+    itensClasses.forEach(item => {
+      const deveMarcar = val === "all" || String(item.idx) === val;
+      item.cbs.forEach(cb => {
+        if (cb.checked !== deveMarcar) {
+          cb.checked = deveMarcar;
+          cb.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+    });
+  };
+
+  selectEl.addEventListener("change", sincronizarCheckboxes);
+  sincronizarCheckboxes();
+
+  if (app && typeof app.setPosition === "function") {
+    app.setPosition({ height: "auto" });
+  }
+}
 
 Hooks.on("renderDialog", (app, html) => {
   const el = html instanceof HTMLElement ? html : html?.[0];
@@ -532,100 +638,44 @@ Hooks.on("renderDialog", (app, html) => {
       </p>
     `;
   }
+
+  const janela = el.closest(".window-app") || el;
+  if (janela.textContent.includes("Escolher entre as Classes")) {
+    transformarScvmFactoryEmDropdown(janela, app);
+  }
 });
-
-function transformarScvmFactoryEmDropdown(factoryEl) {
-  if (!factoryEl || factoryEl.dataset.rbDropdownReady) return;
-
-  const checkboxes = Array.from(factoryEl.querySelectorAll('input[type="checkbox"]'));
-  if (checkboxes.length === 0) return;
-
-  factoryEl.dataset.rbDropdownReady = "true";
-
-  const apelidosCurtos = {
-    "sufragista da revolucao": "Sufragista",
-    "burocrata do partido": "Burocrata",
-    "artista de mente aberta": "Artista",
-    "sem classe (povo comum)": "Povo Comum"
-  };
-
-  // Mapeia cada checkbox ao seu rótulo correspondente
-  const itensClasses = checkboxes.map((cb, idx) => {
-    const label = cb.nextElementSibling?.tagName === "LABEL"
-      ? cb.nextElementSibling
-      : factoryEl.querySelector(`label[for="${cb.id}"]`);
-
-    const nomeOriginal = label ? label.textContent.trim() : `Classe ${idx + 1}`;
-    const chaveNorm = nomeOriginal
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
-
-    const nomeExibicao = apelidosCurtos[chaveNorm] || nomeOriginal;
-    return { cb, nomeExibicao, idx };
-  });
-
-  // Localiza o contêiner da grade original de classes para ocultá-lo com segurança
-  const primeiroCb = checkboxes[0];
-  const gridOriginal =
-    primeiroCb.closest(".class-group, .classes-grid, .class-list, ul") ||
-    primeiroCb.parentElement?.parentElement ||
-    primeiroCb.parentElement;
-
-  if (gridOriginal) {
-    gridOriginal.classList.add("rb-hidden-class-grid");
-  }
-
-  // Oculta também "Desmarcar Todas / Marcar Todas", pois o dropdown já substitui essa função
-  Array.from(factoryEl.querySelectorAll("a, button, div, p")).forEach(el => {
-    const txt = el.textContent.trim();
-    if (el.children.length === 0 && (txt === "Desmarcar Todas" || txt === "Marcar Todas" || txt === "/")) {
-      if (el.parentElement && el.parentElement.textContent.includes("Desmarcar Todas")) {
-        el.parentElement.style.display = "none";
-      }
-    }
-  });
-
-  // Cria o bloco do Dropdown limpo
-  const dropdownBox = document.createElement("div");
-  dropdownBox.className = "rb-factory-dropdown-wrap";
-  dropdownBox.innerHTML = `
-    <label for="rb-factory-class-select" style="display:block; font-weight:bold; margin-bottom:6px; font-size:15px;">
-      Classe do Revolucionário:
-    </label>
-    <select id="rb-factory-class-select" style="width:100%; height:34px; padding:4px 8px;">
-      <option value="all" selected>🎲 Aleatória (Qualquer Classe)</option>
-      ${itensClasses.map(item => `<option value="${item.idx}">${item.nomeExibicao}</option>`).join("")}
-    </select>
-  `;
-
-  if (gridOriginal && gridOriginal.parentNode) {
-    gridOriginal.parentNode.insertBefore(dropdownBox, gridOriginal);
-  }
-
-  // Sincroniza a escolha do dropdown marcando/desmarcando os checkboxes reais do sistema
-  const selectEl = dropdownBox.querySelector("#rb-factory-class-select");
-  const sincronizarCheckboxes = () => {
-    const val = selectEl.value;
-    itensClasses.forEach(item => {
-      const deveMarcar = val === "all" || String(item.idx) === val;
-      if (item.cb.checked !== deveMarcar) {
-        item.cb.checked = deveMarcar;
-        item.cb.dispatchEvent(new Event("change", { bubbles: true }));
-      }
-    });
-  };
-
-  selectEl.addEventListener("change", sincronizarCheckboxes);
-  sincronizarCheckboxes();
-}
 
 const rbFactoryObserver = new MutationObserver(() => {
-  const factoryEl = document.getElementById("scvmfactory");
-  if (factoryEl) {
-    transformarScvmFactoryEmDropdown(factoryEl);
+  const janelas = Array.from(document.querySelectorAll(".window-app"));
+  const alvo = janelas.find(w => !w.dataset.rbDropdownReady && w.textContent.includes("Escolher entre as Classes"));
+  if (alvo) {
+    transformarScvmFactoryEmDropdown(alvo);
   }
 });
+
+rbFactoryObserver.observe(document.body, { childList: true, subtree: true });
+
+Hooks.on("renderDialog", (app, html) => {
+  const el = html instanceof HTMLElement ? html : html?.[0];
+  if (!el) return;
+  const janela = el.closest(".window-app") || el;
+  if (janela.textContent.includes("Escolher entre as Classes")) {
+    transformarScvmFactoryEmDropdown(janela, app);
+  }
+});
+
+rbFactoryObserver.observe(document.body, { childList: true, subtree: true });
+
+// Captura tanto via Hook oficial do Foundry quanto via MutationObserver (ID ou classe)
+Hooks.on("renderApplication", (app, html) => {
+  const el = html instanceof HTMLElement ? html : html?.[0];
+  if (!el) return;
+  if (app.id === "scvmfactory" || el.id === "scvmfactory" || el.classList.contains("scvmfactory")) {
+    transformarScvmFactoryEmDropdown(el, app);
+  }
+});
+
+
 
 rbFactoryObserver.observe(document.body, { childList: true, subtree: true });
 
