@@ -2,7 +2,7 @@
   "id": "red-borg-ptbr",
   "title": "Red Borg — Edição Brasileira (PT-BR) + Code Red: Uprising",
   "description": "Adaptação completa, tradução e compêndios de Red Borg e do suplemento Code Red: Uprising para o sistema Mörk Borg no Foundry VTT, incluindo classes revolucionárias, itens modernos do séc. XXI, regras de hacking, gerador de nomes, assistente de criação e identidade visual oficial.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "compatibility": {
     "minimum": "12",
     "verified": "12"
