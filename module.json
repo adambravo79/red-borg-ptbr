@@ -1,8 +1,8 @@
 {
   "id": "red-borg-ptbr",
-  "title": "Red Borg — Edição Brasileira (PT-BR) + Code Red: Uprising",
-  "description": "Adaptação completa, tradução e compêndios de Red Borg e do suplemento Code Red: Uprising para o sistema Mörk Borg no Foundry VTT, incluindo classes revolucionárias, itens modernos do séc. XXI, regras de hacking, gerador de nomes, assistente de criação e identidade visual oficial.",
-  "version": "1.1.1",
+  "title": "Red Borg — Edição Brasileira (PT-BR) + Code Red: Uprising + América do Sul",
+  "description": "Adaptação completa, tradução e compêndios de Red Borg e dos suplementos Code Red: Uprising e América do Sul para o sistema Mörk Borg no Foundry VTT, incluindo classes revolucionárias, itens modernos do séc. XXI, regras de hacking, gerador de nomes, assistente de criação e identidade visual oficial.",
+  "version": "1.5.0",
   "compatibility": {
     "minimum": "12",
     "verified": "12"
@@ -45,7 +45,10 @@
       "path": "packs/classes",
       "type": "Item",
       "system": "morkborg",
-      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
     },
     {
       "name": "equipamentos",
@@ -53,7 +56,10 @@
       "path": "packs/equipamentos",
       "type": "Item",
       "system": "morkborg",
-      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
     },
     {
       "name": "medalhas-simbolos",
@@ -61,7 +67,10 @@
       "path": "packs/medalhas-simbolos",
       "type": "Item",
       "system": "morkborg",
-      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
     },
     {
       "name": "pnjs",
@@ -69,7 +78,10 @@
       "path": "packs/pnjs",
       "type": "Actor",
       "system": "morkborg",
-      "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
     },
     {
       "name": "tabelas",
@@ -77,7 +89,21 @@
       "path": "packs/tabelas",
       "type": "RollTable",
       "system": "morkborg",
-      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "diarios",
+      "label": "Red Borg: Diários, Regras e Aventuras",
+      "path": "packs/diarios",
+      "type": "JournalEntry",
+      "system": "morkborg",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
     }
   ],
   "packFolders": [
@@ -90,7 +116,8 @@
         "equipamentos",
         "medalhas-simbolos",
         "pnjs",
-        "tabelas"
+        "tabelas",
+        "diarios"
       ]
     }
   ],

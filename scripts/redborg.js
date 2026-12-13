@@ -1,3 +1,5 @@
+import { reconstruirTodosCompendios } from "./seed-compendios.js";
+
 /* ==========================================================================
    RED BORG PT-BR — Script Principal do Módulo (+ Code Red: Uprising)
    ========================================================================== */
@@ -97,231 +99,116 @@ const REDBORG_NOMES = {
 // ==========================================================================
 
 const REDBORG_EVOLUCOES_CLASSES = {
-  soldado: [
-    {
-      numero: 1,
-      titulo: "Salva Mortal",
-      descricao: "Ignore penalidades para o primeiro alvo adicional em que você atirar durante uma rajada."
-    },
-    {
-      numero: 2,
-      titulo: "Guerra o Tempo Todo",
-      descricao: "+2 nas rolagens para dirigir qualquer veículo; você também é capaz de dirigir tanques e pilotar aviões sem penalidade."
-    },
-    {
-      numero: 3,
-      titulo: "Olho de Águia",
-      descricao: "+1 no Dano; você causa Acerto Crítico em 18-20."
-    },
-    {
-      numero: 4,
-      titulo: "Fogo Coordenado",
-      descricao: "Se você e um aliado decidirem atirar no mesmo alvo na mesma rodada, tanto você quanto o aliado ignoram todas as penalidades de cobertura."
-    },
-    {
-      numero: 5,
-      titulo: "Recarga Rápida",
-      descricao: "Você pode usar sua ação de movimento para recarregar uma arma."
-    },
-    {
-      numero: 6,
-      titulo: "Investida",
-      descricao: "Se você realizar uma única ação em uma rodada e essa ação for investir contra um inimigo com uma baioneta, uma lança ou uma espada (o Soviete Supremo pode determinar se você também pode investir com outras armas), você causa D6 de dano extra."
-    }
+  "soldado": [
+    { numero: 1, titulo: "Salva Mortal", descricao: "Ignore penalidades para o primeiro alvo adicional em que você atirar durante uma rajada." },
+    { numero: 2, titulo: "Guerra o Tempo Todo", descricao: "+2 nas rolagens para dirigir qualquer veículo; você também é capaz de dirigir tanques e pilotar aviões sem penalidade." },
+    { numero: 3, titulo: "Olho de Águia", descricao: "+1 no Dano; você causa Acerto Crítico em 18-20." },
+    { numero: 4, titulo: "Fogo Coordenado", descricao: "Se você e um aliado decidirem atirar no mesmo alvo na mesma rodada, tanto você quanto o aliado ignoram todas as penalidades de cobertura." },
+    { numero: 5, titulo: "Recarga Rápida", descricao: "Você pode usar sua ação de movimento para recarregar uma arma." },
+    { numero: 6, titulo: "Investida", descricao: "Se você realizar uma única ação em uma rodada e essa ação for investir contra um inimigo com uma baioneta, uma lança ou uma espada (o Soviete Supremo pode determinar se você também pode investir com outras armas), você causa D6 de dano extra." }
   ],
-  stakhanovista: [
-    {
-      numero: 1,
-      titulo: "Músculos de Aço",
-      descricao: "Você causa D6 de dano ao lutar desarmado."
-    },
-    {
-      numero: 2,
-      titulo: "Fúria do Trabalhador",
-      descricao: "Uma vez por dia, você pode liberar toda a sua raiva reprimida, ganhando +3 nas rolagens de ataque, mas -2 nas rolagens de defesa, até o fim do combate."
-    },
-    {
-      numero: 3,
-      titulo: "Força Proletária",
-      descricao: "Para todos os testes de força (mas não ataques corpo a corpo), role duas vezes e escolha o maior resultado."
-    },
-    {
-      numero: 4,
-      titulo: "Terror da Burguesia",
-      descricao: "Quando tentar intimidar um inimigo, adicione sua FORÇA à rolagem em vez da sua Presença."
-    },
-    {
-      numero: 5,
-      titulo: "A Todo Custo",
-      descricao: "Você ganha permanentemente todos os bônus, e nenhuma das penalidades, de usar armadura de Categoria 2 (mesmo se não estiver usando nenhuma). Esta característica não se aplica quando você usa armadura."
-    },
-    {
-      numero: 6,
-      titulo: "Levante",
-      descricao: "Se estiver envolvido em combate corpo a corpo contra dois inimigos, você pode optar por fazer um único ataque com GD 14 para atingir ambos. Se houver mais de dois inimigos em combate corpo a corpo, você ainda precisa escolher apenas dois inimigos para atingir."
-    }
+  "stakhanovista": [
+    { numero: 1, titulo: "Músculos de Aço", descricao: "Você causa D6 de dano ao lutar desarmado." },
+    { numero: 2, titulo: "Fúria do Trabalhador", descricao: "Uma vez por dia, você pode liberar toda a sua raiva reprimida, ganhando +3 nas rolagens de ataque, mas -2 nas rolagens de defesa, até o fim do combate." },
+    { numero: 3, titulo: "Força Proletária", descricao: "Para todos os testes de força (mas não ataques corpo a corpo), role duas vezes e escolha o maior resultado." },
+    { numero: 4, titulo: "Terror da Burguesia", descricao: "Quando tentar intimidar um inimigo, adicione sua FORÇA à rolagem em vez da sua presença." },
+    { numero: 5, titulo: "A Todo Custo", descricao: "Você ganha permanentemente todos os bônus, e nenhuma das penalidades, de usar armadura de Categoria 2 (mesmo se não estiver usando nenhuma). Esta característica não se aplica quando você usa armadura." },
+    { numero: 6, titulo: "Levante", descricao: "Se estiver envolvido em combate corpo a corpo contra dois inimigos, você pode optar por fazer um único ataque com GD 14 para atingir ambos. Se houver mais de dois inimigos em combate corpo a corpo, você ainda precisa escolher apenas dois inimigos para atingir." }
   ],
-  medico: [
-    {
-      numero: 1,
-      titulo: "Cirurgia",
-      descricao: "Primeiros socorros restauram D6 pontos de vida em vez de D4."
-    },
-    {
-      numero: 2,
-      titulo: "Tentativa Desesperada",
-      descricao: "Se um aliado sofrer uma ferida permanente, você pode tentar uma única salvaguarda de AGILIDADE GD14; se for bem-sucedido, a ferida é evitada."
-    },
-    {
-      numero: 3,
-      titulo: "Química",
-      descricao: "A habilidade de fazer venenos: com instrumentos adequados e um teste de AGILIDADE GD12 você pode fazer D4 doses de veneno ou sonífero (de um veneno que causa D4 de dano no início de cada rodada a efeitos mais específicos definidos pelo SOVIETE SUPREMO)."
-    },
-    {
-      numero: 4,
-      titulo: "Faça-os Sangrarem",
-      descricao: "Você conhece muito bem a anatomia e pode atingir as pessoas onde dói; você causa 2 de dano extra ao empunhar armas cortantes."
-    },
-    {
-      numero: 5,
-      titulo: "Fisioterapia",
-      descricao: "Se um aliado sofrer dano por queda, impacto ou acidente (mas não por armas de fogo ou armas cortantes), você pode tentar recuperá-lo com um teste de AGILIDADE GD10. Em caso de sucesso, você restaura 2 pontos de vida para o aliado."
-    },
-    {
-      numero: 6,
-      titulo: "Nutricionista",
-      descricao: "Você e seu aliado recuperam D6 pontos de vida quando você descansa em vez de D4. Além disso, após uma noite de descanso, se você rolar para recuperar pontos de vida e obtiver 1 ou 2, você pode rolar novamente o dado — mas terá que ficar com o segundo resultado."
-    }
+  "medico": [
+    { numero: 1, titulo: "Cirurgia", descricao: "Primeiros socorros restauram D6 pontos de vida em vez de D4." },
+    { numero: 2, titulo: "Tentativa Desesperada", descricao: "Se um aliado sofrer uma ferida permanente, você pode tentar uma única salvaguarda de AGILIDADE GD14; se for bem-sucedido, a ferida é evitada." },
+    { numero: 3, titulo: "Química", descricao: "A habilidade de fazer venenos: com instrumentos adequados e um teste de AGILIDADE GD12 você pode fazer D4 doses de veneno ou sonífero. Uma nota sobre venenos: é absolutamente impossível classificar todos os venenos existentes. Em termos gerais, eles podem ir de um veneno de assassino que causa D4 de dano no início de cada rodada a coisas mais letais; o Soviete Supremo pode inventar venenos com efeitos mais específicos." },
+    { numero: 4, titulo: "Faça-os Sangrarem", descricao: "Você conhece muito bem a anatomia e pode atingir as pessoas onde dói; você causa 2 de dano extra ao empunhar armas cortantes." },
+    { numero: 5, titulo: "Fisioterapia", descricao: "Se um aliado sofrer dano por queda, impacto ou acidente (mas não por armas de fogo ou armas cortantes), você pode tentar recuperá-lo com um teste de AGILIDADE GD10. Em caso de sucesso você restaura 2 pontos de vida para o aliado." },
+    { numero: 6, titulo: "Nutricionista", descricao: "Você e seu aliado recuperam D6 pontos de vida quando você descansa em vez de D4. Além disso, após uma noite de descanso, se você rolar para recuperar pontos de vida e obtiver 1 ou 2, você pode rolar novamente o dado, mas terá que ficar com o segundo resultado." }
   ],
-  cosmonauta: [
-    {
-      numero: 1,
-      titulo: "Treinamento Avançado",
-      descricao: "+2 nos testes de agilidade para ações físicas como nadar, pular, saltar de paraquedas e assim por diante, mesmo em ambientes de gravidade zero."
-    },
-    {
-      numero: 2,
-      titulo: "Ás",
-      descricao: "Quando você tiver que fazer uma rolagem de defesa e estiver em um veículo, role duas vezes e fique com o maior resultado."
-    },
-    {
-      numero: 3,
-      titulo: "Favorito da Multidão",
-      descricao: "Uma vez por sessão você pode dar a um personagem não-jogador uma ordem para completar uma tarefa (não-suicida). Ele deve tentar executá-la da melhor forma possível, com base em seus atributos. O SOVIETE SUPREMO tem a palavra final sobre se o PNJ pode ser imune ao comando."
-    },
-    {
-      numero: 4,
-      titulo: "Reparos de Emergência",
-      descricao: "Com um teste de AGILIDADE GD10 você pode ligar qualquer veículo previamente inativo, independentemente de quão danificado ou destruído estivesse antes; você sempre encontra uma maneira de fazer o veículo funcionar. Esta característica também permite que você ligue veículos sem ter as chaves de ignição."
-    },
-    {
-      numero: 5,
-      titulo: "Veículo Único",
-      descricao: "Você é particularmente apegado à sua máquina voadora, que é basicamente uma extensão do seu corpo. Sua máquina voadora favorita (que pode ser desde um biplano até nave espacial) recebe D4 a menos de dano de ataques inimigos. Esta característica não pode ser transferida para outros veículos, mesmo se o seu veículo Único for destruído."
-    },
-    {
-      numero: 6,
-      titulo: "Morte Vinda do Céu",
-      descricao: "O dano que você causa com fuzis e submetralhadoras agora é D10."
-    }
+  "cosmonauta": [
+    { numero: 1, titulo: "Treinamento Avançado", descricao: "+2 nos testes de agilidade para ações físicas como nadar, pular, saltar de paraquedas e assim por diante, mesmo em ambientes de gravidade zero." },
+    { numero: 2, titulo: "Ás", descricao: "Quando você tiver que fazer uma rolagem de defesa e estiver em um veículo, role 2 vezes e fique com o maior resultado." },
+    { numero: 3, titulo: "Favorito da Multidão", descricao: "Uma vez por sessão você pode dar a um personagem não-jogador uma ordem para completar uma tarefa (não-suicida). Ele deve tentar executá-la da melhor forma possível, com base em seus atributos. O Soviete Supremo tem a palavra final sobre se o PNJ pode ser imune ao comando." },
+    { numero: 4, titulo: "Reparos de Emergência", descricao: "Com um teste de AGILIDADE GD10 você pode ligar qualquer veículo previamente inativo, independentemente de quão danificado ou destruído estivesse antes; você sempre encontra uma maneira de fazer o veículo funcionar. Esta característica também permite que você ligue veículos sem ter as chaves de ignição." },
+    { numero: 5, titulo: "Veículo Único", descricao: "Você é particularmente apegado à sua máquina voadora, que é basicamente uma extensão do seu corpo. Sua máquina voadora favorita (que pode ser desde um biplano até uma nave espacial) recebe D4 a menos de dano de ataques inimigos. Esta característica não pode ser transferida para outros veículos, mesmo se o seu Veículo Único for destruído." },
+    { numero: 6, titulo: "Morte Vinda do Céu", descricao: "O dano que você causa com fuzis e submetralhadoras agora é D10." }
   ],
-  artista: [
-    {
-      numero: 1,
-      titulo: "¡No Pasarán! (Canto)",
-      descricao: "Se um personagem for reduzido a zero pontos de vida, você pode cantar este canto em até duas rodadas para mantê-lo suspenso entre a vida e a morte por D6 rodadas, durante as quais ele pode ser salvo. Ao final do efeito, se o seu PV for 0 ou mais, o personagem é salvo; caso contrário, ele morre."
-    },
-    {
-      numero: 2,
-      titulo: "Liberdade! (Canto)",
-      descricao: "Você pode tentar distrair um inimigo com um teste de presença GD12; se for bem-sucedido, o alvo falhará automaticamente em seu próximo ataque."
-    },
-    {
-      numero: 3,
-      titulo: "Bandeira Vermelha (Canto)",
-      descricao: "Incentive seus aliados a se sacrificarem pela pátria, ignorando toda a dor. Enquanto estiver cantando este canto, a categoria de armadura de D3 aliados melhora em um, mas sem penalidades. Você escolhe os aliados aos quais isso se aplica."
-    },
-    {
-      numero: 4,
-      titulo: "Brilha Uma Estrela (Canto)",
-      descricao: "Quando você e seus aliados realizam uma ação que exige esforço ou concentração particular (como uma longa marcha ou empurrar um veículo para fora de um lamaçal), você pode tentar motivá-los com este canto que dá +3 para a rolagem dessa ação."
-    },
-    {
-      numero: 5,
-      titulo: "Pueblo Unido (Canto)",
-      descricao: "No início de uma sessão, role 2D20 e anote ambos os resultados, ou some-os e anote-os. A qualquer momento você pode substituir o resultado de uma rolagem de D20 feita por você ou por seus aliados pelo resultado que você anotou, e então os modificadores normais são aplicados. Cada resultado só pode ser usado uma vez, mas os resultados não utilizados não são perdidos ao final da sessão. Usar Pueblo Unido não conta como uma ação."
-    },
-    {
-      numero: 6,
-      titulo: "A Internacional (Canto)",
-      descricao: "Um hino para tempos de paz; você pode usá-lo junto com suas habilidades como cantor romântico e status de artista famoso. Quando você interage com um alvo não hostil e precisa rolar um teste de presença, você pode rolar dois dados e escolher o maior resultado."
-    }
+  "artista": [
+    { numero: 1, titulo: "¡No Pasarán! (Canto)", descricao: "Se um personagem for reduzido a zero pontos de vida, você pode cantar este canto em até duas rodadas para mantê-lo suspenso entre a vida e a morte por D6 rodadas, durante as quais ele pode ser salvo. Ao final do efeito, se o PV dele for 0 ou mais, o personagem é salvo; caso contrário, ele morre." },
+    { numero: 2, titulo: "Liberdade! (Canto)", descricao: "Você pode tentar distrair um inimigo com um teste de PRESENÇA GD12; se for bem-sucedido, o alvo falhará automaticamente em seu próximo ataque." },
+    { numero: 3, titulo: "Bandeira Vermelha (Canto)", descricao: "Incentive seus aliados a se sacrificarem pela pátria, ignorando toda a dor. Enquanto estiver cantando este canto, a categoria de armadura de D3 aliados melhora em um, mas sem penalidades. Você escolhe os aliados aos quais isso se aplica." },
+    { numero: 4, titulo: "Brilha Uma Estrela (Canto)", descricao: "Quando você e seus aliados realizam uma ação que exige esforço ou concentração particular (como uma longa marcha ou empurrar um veículo para fora de um lamaçal), você pode tentar motivá-los com este canto, que dá +3 para a rolagem dessa ação." },
+    { numero: 5, titulo: "Pueblo Unido (Canto)", descricao: "No início de uma sessão, role 2D20 e anote ambos os resultados, ou some-os e anote-os. A qualquer momento você pode substituir o resultado de uma rolagem de D20 feita por você ou por seus aliados pelo resultado que você anotou, e então os modificadores normais são aplicados. Cada resultado só pode ser usado uma vez, mas os resultados não utilizados não são perdidos ao final da sessão. Usar Pueblo Unido não conta como uma ação." },
+    { numero: 6, titulo: "A Internacional (Canto)", descricao: "Um hino para tempos de paz, você pode usá-lo junto com suas habilidades como cantor romântico e status de artista famoso. Quando você interage com um alvo não hostil e precisa rolar um teste de presença, você pode rolar dois dados e escolher o maior resultado." }
   ],
-  anarquista: [
-    {
-      numero: 1,
-      titulo: "Reflexos Urbanos",
-      descricao: "Você foi atingido por um cassetete tantas vezes que sabe instintivamente como desviar de golpes; você ganha +2 nas rolagens de defesa."
-    },
-    {
-      numero: 2,
-      titulo: "Anarquia",
-      descricao: "Você é tão contra as regras que odeia até as deste jogo. Uma vez por sessão, você pode alterar uma das regras do jogo a seu favor."
-    },
-    {
-      numero: 3,
-      titulo: "Explosão Controlada",
-      descricao: "De 0 a -4 PV você está quebrado; você morre apenas com -5."
-    },
-    {
-      numero: 4,
-      titulo: "É Apenas um Arranhão",
-      descricao: "Quando você estiver quebrado, role na tabela especial de ferimentos do Anarquista em vez da tabela normal (1-3: Desmaia por D4 rodadas e acorda com D4 PV; 4-7: Perde dedo/membro, inativo por D4 rodadas e recupera com D4 PV; 8: Ferimento permanente; 9: Hemorragia, morte em D2 horas se não tratado; 10: Morte imediata)."
-    },
-    {
-      numero: 5,
-      titulo: "Atire a Primeira Pedra",
-      descricao: "Os objetos que você joga contra inimigos causam 2 de dano adicional, de pedras a lanças."
-    },
-    {
-      numero: 6,
-      titulo: "Explosão Amplificada",
-      descricao: "Você é capaz de criar explosivos ainda mais devastadores. Se a rolagem para fazer explosivos for bem-sucedida com um resultado de 12 ou mais, os explosivos causam D8 de dano; se o resultado for 14 ou mais, o dano aumenta para D10."
-    }
+  "anarquista": [
+    { numero: 1, titulo: "Reflexos Urbanos", descricao: "Você foi atingido por um cassetete tantas vezes que sabe instintivamente como desviar de golpes; você ganha +2 nas rolagens de defesa." },
+    { numero: 2, titulo: "Anarquia", descricao: "Você é tão contra as regras que odeia até as deste jogo. Uma vez por sessão, você pode alterar uma das regras do jogo a seu favor." },
+    { numero: 3, titulo: "Explosão Controlada", descricao: "De 0 a -4 PV você está quebrado; você morre apenas com -5." },
+    { numero: 4, titulo: "É Apenas um Arranhão", descricao: "Quando você estiver quebrado, role na tabela especial do Anarquista em vez da normal (D10): 1-3 desmaia por D4 rodadas, acorda com D4 PV; 4 perde um dedo da mão esquerda (se não tiver nenhum, perde um braço), inativo por D4 rodadas, depois recupera a consciência com D4 PV; 5 perde um dedo da mão direita (se não tiver nenhum, perde um braço), mesmo efeito; 6 perde um dedo do pé esquerdo (se não tiver nenhum, perde a perna), mesmo efeito; 7 perde um dedo do pé direito (se não tiver nenhum, perde a perna), mesmo efeito; 8 ferimento permanente: role um D6 (1-5 perde um membro, 6 perde um olho), inativo por D4 rodadas, volta com D4 PV; 9 hemorragia: morte em D2 horas se não tratado, todos os testes são GD16 na primeira hora e GD18 na segunda; 10 morte imediata." },
+    { numero: 5, titulo: "Atire a Primeira Pedra", descricao: "Os objetos que você joga contra inimigos causam 2 de dano adicional, de pedras a lanças." },
+    { numero: 6, titulo: "Explosão Amplificada", descricao: "Você é capaz de criar explosivos ainda mais devastadores. Se a rolagem para fazer explosivos for bem-sucedida com um resultado de 12 ou mais, os explosivos causam D8 de dano; se o resultado for 14 ou mais, o dano aumenta para D10." }
   ],
-  sufragista: [
-    {
-      numero: 1,
-      titulo: "Arrombadora",
-      descricao: "Escondido em seu cabelo está um pequeno grampo que você pode usar como uma gazua; quando você usa uma gazua real, os testes de arrombamento são GD8."
-    },
-    {
-      numero: 2,
-      titulo: "Artes Marciais",
-      descricao: "Durante o combate, você pode tentar imobilizar ou desarmar um inimigo com um teste de agilidade GD12."
-    },
-    {
-      numero: 3,
-      titulo: "Infiltração",
-      descricao: "Com um teste de presença GD12 e a ajuda de disfarce e maquiagem, você pode assumir a identidade de outra pessoa. Com um resultado de 10 ou 11, você falha em assumir a identidade de uma pessoa específica, mas pode passar por alguém em uma categoria genérica (por exemplo, estudante, garçonete, policial)."
-    },
-    {
-      numero: 4,
-      titulo: "Traição",
-      descricao: "Com uma ação repentina e um teste de agilidade GD10, você pode desarmar um alvo não hostil e usar a arma dele para atacá-lo. Isso provavelmente o tornará hostil."
-    },
-    {
-      numero: 5,
-      titulo: "Bruxa da Noite",
-      descricao: "Você ganha +2 em testes de agilidade para passar despercebida."
-    },
-    {
-      numero: 6,
-      titulo: "Garota de Ferro",
-      descricao: "Uma vez por sessão, você pode optar por ignorar o dano sofrido de um único ataque."
-    }
-  ]
+  "sufragista": [
+    { numero: 1, titulo: "Arrombadora", descricao: "Escondido em seu cabelo está um pequeno grampo que você pode usar como uma gazua; quando você usa uma gazua real, os testes de arrombamento são GD8." },
+    { numero: 2, titulo: "Artes Marciais", descricao: "Durante o combate, você pode tentar imobilizar ou desarmar um inimigo com um teste de agilidade GD12." },
+    { numero: 3, titulo: "Infiltração", descricao: "Com um teste de presença GD12 e a ajuda de disfarce e maquiagem, você pode assumir a identidade de outra pessoa. Com um resultado de 10 ou 11, você falha em assumir a identidade de uma pessoa específica, mas pode passar por alguém em uma categoria genérica (por exemplo, estudante, garçonete, policial)." },
+    { numero: 4, titulo: "Traição", descricao: "Com uma ação repentina e um teste de agilidade GD10, você pode desarmar um alvo não hostil e usar a arma dele para atacá-lo. Isso provavelmente o tornará hostil." },
+    { numero: 5, titulo: "Bruxa da Noite", descricao: "Você ganha +2 em testes de agilidade para passar despercebida." },
+    { numero: 6, titulo: "Garota de Ferro", descricao: "Uma vez por sessão, você pode optar por ignorar o dano sofrido de um único ataque." }
+  ],
+  "propagandista": [
+    { numero: 1, titulo: "Orador Mestre", descricao: "Ganhe +2 de PRESENÇA para todos os testes de persuasão e atuação." },
+    { numero: 2, titulo: "Agitador", descricao: "Você está sempre pronto para inflamar as massas. Ganhe 1 de DETERMINAÇÃO no início de cada sessão." },
+    { numero: 3, titulo: "Presença Inspiradora", descricao: "Aliados ao alcance da voz ganham um pequeno bônus de moral, recebendo +1 para testes relevantes." },
+    { numero: 4, titulo: "Revisionista Histórico", descricao: "Uma vez por sessão, ressignifique um evento negativo em uma narrativa positiva. Transforme um teste FALHO, seu ou de outro jogador, em um SUCESSO (não se aplica a falhas críticas)." },
+    { numero: 5, titulo: "Códigos Secretos", descricao: "Você desenvolveu um sistema com mensagens codificadas para comunicações seguras. Você pode se comunicar com seus aliados em segredo sem emitir sons." },
+    { numero: 6, titulo: "Ícone da Revolução", descricao: "Você é um símbolo da revolução, com reconhecimento e apoio. Quando você CONVOCAR A REBELIÃO, reforços chegam em aproximadamente 4D10 minutos." }
+  ],
+  "burocrata": [
+    { numero: 1, titulo: "Expert Burocrático", descricao: "Ganhe +2 em quaisquer testes envolvendo papelada, leis, regulamentos ou procedimentos gerais." },
+    { numero: 2, titulo: "Alocação de Recursos", descricao: "Você pode solicitar ou confiscar recursos para a causa. Uma vez por sessão, quando apropriado, role 3 vezes em qualquer tabela de equipamentos e fique com 2 dos itens de sua escolha." },
+    { numero: 3, titulo: "Presença Intimidadora", descricao: "Sua presença imponente causa medo nos outros. Ao fazer testes de PRESENÇA para intimidar alguém, role duas vezes e use o resultado mais alto." },
+    { numero: 4, titulo: "Eficiência Implacável", descricao: "Você pode agilizar qualquer processo com seu planejamento e habilidades administrativas, reduzindo seu tempo pela metade." },
+    { numero: 5, titulo: "Gerente de Crises", descricao: "Uma vez por sessão, role novamente um teste que falhou relacionado a um evento crucial ou controle de danos." },
+    { numero: 6, titulo: "Treinamento de Espionagem", descricao: "Você treinou em operações secretas e espionagem. Ganhe +2 para rolagens de furtividade e disfarce." }
+  ],
+  "hacktivista": [
+    { numero: 1, titulo: "<C0D3 CR4CK3R/>", descricao: "Ganhe +2 em todos os testes envolvendo quebrar criptografia e decodificar mensagens e comunicações." },
+    { numero: 2, titulo: "<Digital Ghost/>", descricao: "Uma vez por sessão, com um teste de Hackear, PRESENÇA GD8, você pode apagar todo o rastro digital do seu grupo." },
+    { numero: 3, titulo: "<G1T G00D N00B/>", descricao: "133t Skillzorz! Role duas vezes na tabela de Hacks para obter 2 novos Hacks. (Você pode pegar isso várias vezes.)" },
+    { numero: 4, titulo: "<ENGENHEIRO SOCIAL/>", descricao: "Role duas vezes e escolha o resultado mais alto em testes de persuasão e engano ao lidar com indivíduos online ou pelo telefone." },
+    { numero: 5, titulo: "<DETONADOR DE FIREWALL/>", descricao: "Firewalls? Mais parecem portas abertas para você. GD -2 em todos os testes de Invasão." },
+    { numero: 6, titulo: "<GUERREIRO DA INFORMAÇÃO/>", descricao: "Crie e distribua fake news ou deepfakes para manipular a opinião pública ou confundir seus opressores. (A critério do Soviete Supremo.)" }
+  ],
+  "capitao": [
+    { numero: 1, titulo: "Avante, Camaradas", descricao: "Quando estiver diante de uma multidão, um teste de PRESENÇA com GD10 permite recrutar um ajudante (4 PV, Moral 6, arma improvisada) que seguirá você por toda a missão (máximo 1 por vez)." },
+    { numero: 2, titulo: "Ouçam Minha Voz", descricao: "Durante o combate, você pode usar uma ação para soltar um grito de guerra que intimida seus inimigos. Até o próximo turno, seu grupo tem um bônus de +1 nos testes de DEFESA, pois seus inimigos ficam assustados e hesitam em golpear você." },
+    { numero: 3, titulo: "Testemunhem a Fúria", descricao: "Seu olhar pode paralisar alguém que ainda não esteja abertamente em conflito com você: a pessoa não conseguirá desviar o olhar pelo tempo que você quiser. Um ataque encerra o efeito." },
+    { numero: 4, titulo: "Histórias de Guerra", descricao: "Se passar algum tempo com sua equipe e elevar o moral deles, você pode rolar um D4 e anotar o resultado. Qualquer pessoa do seu grupo (exceto você) pode usar esse resultado como bônus para esquivar de um ataque." },
+    { numero: 5, titulo: "Você é Meu Aliado", descricao: "Se passar no teste de PRESENÇA \"A Voz do Dono\" por 2 ou mais, você pode fazer o alvo da habilidade lutar por você em vez de fugir. Ao final do encontro, ele será tomado de vergonha e ressentimento e fugirá na primeira oportunidade." },
+    { numero: 6, titulo: "Arme-se e Lute!", descricao: "Se você for capitão de uma TROPA, ela será mais eficiente em batalha. Eles ganham +1 no dano causado e -1 no dano recebido." }
+  ],
+  "homem dos caes": [
+    { numero: 1, titulo: "Preciso de Ajuda!", descricao: "Você pode pedir ajuda ao seu companheiro em combate. Em vez de realizar sua própria ação, ele concede +1 nas rolagens de Ataque e Defesa, além de reduzir o dano que você recebe em 1, até voltar a lutar autonomamente." },
+    { numero: 2, titulo: "Procurar e Achar", descricao: "Você pode rolar 1D4 em uma das 4 tabelas: Armas, Ferramentas, Sobrevivência e Itens de Luxo. Seu companheiro retornará após uma breve exploração carregando o item que você rolou na tabela." },
+    { numero: 3, titulo: "Um Amigo Maior", descricao: "Você pode adicionar o seguinte à lista de animais que pode ter como companheiro: URSO LINDO (14 PV, Moral 7, Garras 1D6+2, ataca duas vezes por turno)." },
+    { numero: 4, titulo: "Qual Caminho?", descricao: "Você pode pedir ao seu companheiro para encontrar uma rota que o leve ao ar livre de onde quer que você esteja, ou pode pedir para encontrar uma pessoa que você já conheceu antes. Se a distância para qualquer um dos dois for inferior a 1 km, seu companheiro o levará até lá." },
+    { numero: 5, titulo: "Acredite em Mim", descricao: "A menos que você seja ativamente agressivo com eles, nunca será atacado por um animal selvagem e você será sempre o último alvo de qualquer criatura bestial ou desumana." },
+    { numero: 6, titulo: "Vou Te Morder", descricao: "Você aprendeu a lutar como seu companheiro, fazendo de cada parte de você uma arma. Se estiver desarmado, pode atacar DUAS VEZES por turno, causando 1D4 de dano." }
+  ],
+  "espectro": [
+    { numero: 1, titulo: "Sempre Pronto", descricao: "Você pode realizar duas ações no primeiro turno de combate." },
+    { numero: 2, titulo: "Rachacrânio", descricao: "Se você acertar com sucesso o inimigo com a habilidade \"Desaparecer de Vista\", o dano é aumentado em 1D6." },
+    { numero: 3, titulo: "Como um Vento de Tempestade", descricao: "Se ninguém estiver prestando atenção em você, você pode ficar invisível ao passar em um teste de AGILIDADE GD12. Você não será notado até fazer algo que o torne visível. Funciona apenas em pessoas que estão presentes quando você faz o teste de Agilidade." },
+    { numero: 4, titulo: "Sem Fronteiras", descricao: "Você é habilidoso na arte de movimentação e escalada. Você tem +4 em rolagens referentes a correr e escalar. Durante o combate, você pode se mover até 18 m (60 pés)." },
+    { numero: 5, titulo: "A Mão Vermelha", descricao: "Você sabe como golpear além da armadura. Ignore 1 nível de armadura em todos os alvos. Se isso levar o valor da armadura a 0, adicione 1 de dano." },
+    { numero: 6, titulo: "Não Dá Para Parar Uma Ideia", descricao: "Se você estiver amarrado, algemado ou bloqueado de qualquer forma, você pode se libertar com uma única ação. Você também pode passar por espaços muito apertados, como vigias ou dutos de ventilação." }
+  ],
 };
+
+
+function escapeHtmlRB(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
 
 function sortearItem(lista) {
   return lista[Math.floor(Math.random() * lista.length)];
@@ -365,7 +252,7 @@ function extrairOpcoesEvolucaoClasse(actor) {
       opcoes: lista.map(ev => ({
         numero: ev.numero,
         textoCompleto: `${ev.titulo}: ${ev.descricao}`,
-        html: `<strong>${ev.titulo}:</strong> ${ev.descricao}`
+        html: `<strong>${escapeHtmlRB(ev.titulo)}:</strong> ${escapeHtmlRB(ev.descricao)}`
       }))
     };
   }
@@ -652,30 +539,6 @@ const rbFactoryObserver = new MutationObserver(() => {
     transformarScvmFactoryEmDropdown(alvo);
   }
 });
-
-rbFactoryObserver.observe(document.body, { childList: true, subtree: true });
-
-Hooks.on("renderDialog", (app, html) => {
-  const el = html instanceof HTMLElement ? html : html?.[0];
-  if (!el) return;
-  const janela = el.closest(".window-app") || el;
-  if (janela.textContent.includes("Escolher entre as Classes")) {
-    transformarScvmFactoryEmDropdown(janela, app);
-  }
-});
-
-rbFactoryObserver.observe(document.body, { childList: true, subtree: true });
-
-// Captura tanto via Hook oficial do Foundry quanto via MutationObserver (ID ou classe)
-Hooks.on("renderApplication", (app, html) => {
-  const el = html instanceof HTMLElement ? html : html?.[0];
-  if (!el) return;
-  if (app.id === "scvmfactory" || el.id === "scvmfactory" || el.classList.contains("scvmfactory")) {
-    transformarScvmFactoryEmDropdown(el, app);
-  }
-});
-
-
 
 rbFactoryObserver.observe(document.body, { childList: true, subtree: true });
 
@@ -1032,10 +895,11 @@ async function rolarEmTabelaCompendio(...termos) {
     (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   const termosNorm = termos.map(normalizar);
-  const entrada = index.find(t => {
-    const nome = normalizar(t.name);
-    return termosNorm.some(termo => nome.includes(termo));
-  });
+  const entrada = index.find(t => termosNorm.includes(normalizar(t.name))) ||
+    index.find(t => {
+      const nome = normalizar(t.name);
+      return termosNorm.some(termo => nome.includes(termo));
+    });
   if (!entrada) return null;
 
   const tabela = await pack.getDocument(entrada._id);
@@ -1082,7 +946,6 @@ class RedBorgAssistenteCriacao extends Application {
       origem: "aleatoria",
       incluirAlcunha: true,
       classeId: classesDisponiveis[0]?.id || "",
-      semClasseBonusAttrs: ["strength", "toughness"],
       atributos: {
         strength: { dado: null, base: 0, bonusClasse: 0 },
         agility: { dado: null, base: 0, bonusClasse: 0 },
@@ -1093,13 +956,7 @@ class RedBorgAssistenteCriacao extends Application {
       pvTotal: null,
       fervorDado: null,
       recursosDado: null,
-      equipamentos: {
-        arma: null,
-        armadura: null,
-        item1: null,
-        item2: null,
-        item3: null
-      },
+      equipamentos: {},
       tracos: {
         personalidade: "",
         cicatriz: "",
@@ -1128,6 +985,29 @@ class RedBorgAssistenteCriacao extends Application {
     this.estado.atributos.agility.bonusClasse = Number(ab.agility?.value ?? ab.agility ?? 0);
     this.estado.atributos.presence.bonusClasse = Number(ab.presence?.value ?? ab.presence ?? 0);
     this.estado.atributos.toughness.bonusClasse = Number(ab.toughness?.value ?? ab.toughness ?? 0);
+  }
+
+  // PV iniciais fixos (Red Borg): 8 + Vigor; a classe pode alterar a base (Stakhanovista 12, Burocrata/Hacktivista 6)
+  _getPvBase() {
+    const cls = this._getClasseAtual();
+    const v = Number(String(cls?.system?.startingHitPoints ?? "").replace(/[^0-9]/g, ""));
+    return String(Number.isFinite(v) && v > 0 ? v : 8);
+  }
+
+  // Lista de tabelas de equipamento da classe (a partir de startingRolls, ignorando Origens)
+  _getSlotsEquip() {
+    const cls = this._getClasseAtual();
+    const linhas = String(cls?.system?.startingRolls || "").split("\n").map(l => l.trim()).filter(Boolean);
+    const slots = [];
+    for (const l of linhas) {
+      const partes = l.split(",");
+      if (partes.length < 3) continue;
+      const qtd = Math.max(1, Number(partes[partes.length - 1]) || 1);
+      const nome = partes.slice(1, -1).join(",").trim();
+      if (/^origens/i.test(nome)) continue;
+      for (let i = 0; i < qtd; i++) slots.push({ key: `${slots.length}`, label: nome.replace(/\s*\(1d[^)]*\)\s*$/i, "") + (qtd > 1 ? ` #${i + 1}` : ""), tabela: nome });
+    }
+    return slots;
   }
 
   _getFormulaClasse(campo, padrao) {
@@ -1217,17 +1097,7 @@ class RedBorgAssistenteCriacao extends Application {
       ];
 
       const avisoSemClasse = semClasse
-        ? `<div class="rb-wiz-tip">
-            <strong>Regra do Povo Comum (Sem Classe):</strong> Escolha 2 atributos abaixo para rolar <strong>4d6 (descartando o menor)</strong> em vez de 3d6:
-            <div style="display:flex; gap:12px; margin-top:6px;">
-              ${listaAttrs.map(a => `
-                <label style="display:flex; align-items:center; gap:4px; cursor:pointer;">
-                  <input type="checkbox" class="rb-wiz-4d6-check" value="${a.key}" ${e.semClasseBonusAttrs.includes(a.key) ? "checked" : ""} />
-                  ${a.sigla}
-                </label>
-              `).join("")}
-            </div>
-          </div>`
+        ? `<p style="font-size:13px; opacity:0.9;"><strong>Regra do Povo Comum (Sem Classe):</strong> role <strong>4d6 e descarte o menor resultado</strong> em todos os atributos (Red Borg, pág. 22).</p>`
         : `<p style="font-size:13px; opacity:0.9;">Role <strong>3d6</strong> para cada atributo. Os modificadores da classe <strong>${cls?.name || ""}</strong> já são somados automaticamente.</p>`;
 
       corpoHtml = `
@@ -1242,7 +1112,7 @@ class RedBorgAssistenteCriacao extends Application {
             ${listaAttrs.map(a => {
         const st = e.atributos[a.key];
         const finalVal = st.dado !== null ? st.base + st.bonusClasse : "—";
-        const formula = semClasse && e.semClasseBonusAttrs.includes(a.key) ? "4d6kh3" : "3d6";
+        const formula = semClasse ? "4d6kh3" : "3d6";
         return `
                 <div class="rb-wiz-attr-card">
                   <div class="rb-wiz-attr-title">${a.sigla} — ${a.nome}</div>
@@ -1261,7 +1131,7 @@ class RedBorgAssistenteCriacao extends Application {
       `;
     } else if (e.etapa === 3) {
       const vigFinal = e.atributos.toughness.base + e.atributos.toughness.bonusClasse;
-      const formulaPv = this._getFormulaClasse("hitPoints", "1d8");
+      const formulaPv = this._getPvBase();
       const formulaFervor = this._getFormulaClasse("omens", "1d2");
       const formulaRecursos = this._getFormulaClasse("silver", "2d6*10");
 
@@ -1269,12 +1139,12 @@ class RedBorgAssistenteCriacao extends Application {
         <div class="rb-wiz-section">
           <div class="rb-wiz-stat-row">
             <div>
-              <strong>Pontos de Vida (PV):</strong> ${formulaPv} + Vigor (${vigFinal >= 0 ? `+${vigFinal}` : vigFinal}) [mínimo 1]
+              <strong>Pontos de Vida (PV):</strong> ${formulaPv} (fixo) + Vigor (${vigFinal >= 0 ? `+${vigFinal}` : vigFinal}) [mínimo 1]
               <div style="font-size:13px; color:var(--rb-gold);">
                 ${e.pvTotal !== null ? `Rolado: ${e.pvDado} → <strong>${e.pvTotal} PV</strong>` : "Ainda não rolado"}
               </div>
             </div>
-            <button type="button" id="rb-wiz-rolar-pv"><i class="fas fa-heart"></i> Rolar PV</button>
+            <button type="button" id="rb-wiz-rolar-pv"><i class="fas fa-heart"></i> Calcular PV</button>
           </div>
 
           <div class="rb-wiz-stat-row">
@@ -1303,13 +1173,7 @@ class RedBorgAssistenteCriacao extends Application {
         </div>
       `;
     } else if (e.etapa === 4) {
-      const slots = [
-        { key: "arma", label: "Arma Inicial" },
-        { key: "armadura", label: "Proteção / Armadura" },
-        { key: "item1", label: "Ferramentas Modernas" },
-        { key: "item2", label: "Sobrevivência Moderna" },
-        { key: "item3", label: "Itens de Luxo Modernos" }
-      ];
+      const slots = this._getSlotsEquip();
 
       corpoHtml = `
         <div class="rb-wiz-section">
@@ -1418,26 +1282,17 @@ class RedBorgAssistenteCriacao extends Application {
     if (classeSel) {
       classeSel.addEventListener("change", (ev) => {
         this.estado.classeId = ev.target.value;
+        this.estado.equipamentos = {};
+        this.estado.pvDado = null;
+        this.estado.pvTotal = null;
         this._aplicarBonusClasseSelecionada();
         this.render(true);
       });
     }
 
     // Etapa 2 listeners (Atributos)
-    el.querySelectorAll(".rb-wiz-4d6-check").forEach(chk => {
-      chk.addEventListener("change", () => {
-        const marcados = Array.from(el.querySelectorAll(".rb-wiz-4d6-check:checked")).map(c => c.value);
-        if (marcados.length > 2) {
-          chk.checked = false;
-          ui.notifications.warn("Escolha no máximo 2 atributos para rolar 4d6.");
-          return;
-        }
-        this.estado.semClasseBonusAttrs = marcados;
-      });
-    });
-
     const rolarAtributo = async (key) => {
-      const formula = this._isSemClasse() && this.estado.semClasseBonusAttrs.includes(key) ? "4d6kh3" : "3d6";
+      const formula = this._isSemClasse() ? "4d6kh3" : "3d6";
       const roll = await new Roll(formula).evaluate();
       this.estado.atributos[key].dado = roll.total;
       this.estado.atributos[key].base = converter3d6ParaModificador(roll.total);
@@ -1462,7 +1317,7 @@ class RedBorgAssistenteCriacao extends Application {
 
     // Etapa 3 listeners (PV, Fervor, Recursos)
     const rolarPv = async () => {
-      const formula = this._getFormulaClasse("hitPoints", "1d8");
+      const formula = this._getPvBase();
       const roll = await new Roll(formula).evaluate();
       const vig = this.estado.atributos.toughness.base + this.estado.atributos.toughness.bonusClasse;
       this.estado.pvDado = roll.total;
@@ -1490,21 +1345,14 @@ class RedBorgAssistenteCriacao extends Application {
     });
 
     // Etapa 4 listeners (Equipamentos)
-    const mapaTabelasEq = {
-      arma: ["armas iniciais", "armas"],
-      armadura: ["proteções modernas", "armaduras iniciais", "armaduras"],
-      item1: ["ferramentas modernas", "equipamento inicial 1"],
-      item2: ["sobrevivência moderna", "equipamento inicial 2"],
-      item3: ["itens de luxo modernos", "equipamento inicial 3"]
-    };
-
-    const sortearSlotEq = async (slot) => {
-      const termos = mapaTabelasEq[slot] || [];
-      const res = await rolarEmTabelaCompendio(...termos);
+    const sortearSlotEq = async (slotKey) => {
+      const slot = this._getSlotsEquip().find(s => s.key === slotKey);
+      if (!slot) return;
+      const res = await rolarEmTabelaCompendio(slot.tabela);
       if (res) {
-        this.estado.equipamentos[slot] = res;
+        this.estado.equipamentos[slotKey] = res;
       } else {
-        ui.notifications.warn(`Tabela não encontrada no compêndio para: ${slot}`);
+        ui.notifications.warn(`Tabela não encontrada no compêndio: ${slot.tabela}`);
       }
     };
 
@@ -1516,8 +1364,8 @@ class RedBorgAssistenteCriacao extends Application {
     });
 
     el.querySelector("#rb-wiz-rolar-todos-eq")?.addEventListener("click", async () => {
-      for (const s of Object.keys(mapaTabelasEq)) {
-        await sortearSlotEq(s);
+      for (const s of this._getSlotsEquip()) {
+        await sortearSlotEq(s.key);
       }
       this.render(true);
     });
@@ -1528,16 +1376,11 @@ class RedBorgAssistenteCriacao extends Application {
     el.querySelector("#rb-wiz-traco-vic")?.addEventListener("input", ev => { this.estado.tracos.vicio = ev.target.value; });
 
     el.querySelector("#rb-wiz-rolar-tracos")?.addEventListener("click", async () => {
-      const p = await rolarEmTabelaCompendio("traco", "personalidade", "caracteristica", "peculiaridade");
-      const c = await rolarEmTabelaCompendio("cicatriz", "corpo", "ferimento", "quebrado", "marca");
-      const v = await rolarEmTabelaCompendio("vicio", "habito", "mania", "defeito");
-
-      if (p) this.estado.tracos.personalidade = p.texto;
-      if (c) this.estado.tracos.cicatriz = c.texto;
-      if (v) this.estado.tracos.vicio = v.texto;
-
-      if (!p && !c && !v) {
-        ui.notifications.warn("Nenhuma tabela de Traços/Cicatrizes/Vícios encontrada no compêndio.");
+      const origem = await rolarEmTabelaCompendio("origens revolucionarias", "origem");
+      if (origem) {
+        this.estado.tracos.personalidade = origem.texto;
+      } else {
+        ui.notifications.warn("Tabela 'Origens Revolucionárias (1d20)' não encontrada no compêndio.");
       }
       this.render(true);
     });
@@ -1604,6 +1447,21 @@ class RedBorgAssistenteCriacao extends Application {
     const itensParaCriar = [];
     if (cls) {
       itensParaCriar.push(cls.toObject());
+    }
+
+    // Itens fixos da classe (ex.: Bolsa do Médico, Paraquedas, Hino da Revolução)
+    const startingItems = String(cls?.system?.startingItems || "").split("\n").map(l => l.trim()).filter(Boolean);
+    for (const linha of startingItems) {
+      const partes = linha.split(",");
+      if (partes.length < 2) continue;
+      const pack = game.packs.get(partes[0].trim());
+      if (!pack) continue;
+      const idx = await pack.getIndex();
+      const ent = idx.find(i => i.name === partes.slice(1).join(",").trim());
+      if (ent) {
+        const doc = await pack.getDocument(ent._id);
+        if (doc) itensParaCriar.push(doc.toObject());
+      }
     }
 
     for (const eq of Object.values(e.equipamentos)) {
@@ -1721,6 +1579,14 @@ Hooks.once("ready", async () => {
     document.body.classList.toggle("rb-clean-fonts", Boolean(usarPadrao));
   };
 
+  game.settings.register("red-borg-ptbr", "eventosRevolucao", {
+    name: "Eventos da Revolução já ocorridos",
+    scope: "world",
+    config: false,
+    type: Array,
+    default: []
+  });
+
   game.settings.register("red-borg-ptbr", "usarFontesPadrao", {
     name: "Usar fontes padrão de alta legibilidade",
     hint: "Substitui as fontes estilizadas do Red Borg (Snowstorm / Stencil) por fontes limpas padrão do Foundry VTT para facilitar a leitura.",
@@ -1736,6 +1602,7 @@ Hooks.once("ready", async () => {
   atualizarBotoesDiretorioAtores();
 
   game.redborg = game.redborg || {};
+  game.redborg.reconstruirCompendios = reconstruirTodosCompendios;
   game.redborg.gerarNome = gerarNomeRevolucionario;
 
   game.redborg.abrirAssistenteCriacao = async () => {
@@ -1749,18 +1616,48 @@ Hooks.once("ready", async () => {
   game.redborg.rolarAndamentoRevolucao = () => {
     const sortearTabelaRev = async () => {
       const pack = game.packs.get("red-borg-ptbr.tabelas");
+      let table = null;
       if (pack) {
         const index = await pack.getIndex();
         const entry = index.find(i => i.name.toLowerCase().includes("andamento da revolu"));
-        if (entry) {
-          const table = await pack.getDocument(entry._id);
-          return table.draw();
+        if (entry) table = await pack.getDocument(entry._id);
+      }
+      if (!table) table = game.tables.find(t => t.name.toLowerCase().includes("andamento da revolu"));
+      if (!table) {
+        ui.notifications.warn("Tabela 'Andamento da Revolução' não encontrada no compêndio red-borg-ptbr.tabelas.");
+        return;
+      }
+
+      // Eventos já ocorridos nesta campanha (nenhum evento acontece duas vezes; o 7º é sempre 7:7)
+      let usados = [];
+      try { usados = game.settings.get("red-borg-ptbr", "eventosRevolucao") || []; } catch (err) { usados = []; }
+      let chave;
+      if (usados.length >= 6 && !usados.includes("7:7")) {
+        chave = "7:7";
+      } else {
+        const livres = [];
+        for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (!usados.includes(`${a}:${b}`)) livres.push(`${a}:${b}`);
+        if (!livres.length) chave = "7:7";
+        else {
+          // rola os dois d6 de verdade; se o evento já ocorreu, rola de novo
+          let tentativa = 0;
+          do {
+            const r = await new Roll("1d6 + 1d6").evaluate();
+            const dados = r.dice.flatMap(d => d.results.map(x => x.result));
+            chave = `${dados[0]}:${dados[1]}`;
+            tentativa++;
+          } while (usados.includes(chave) && tentativa < 200);
+          if (usados.includes(chave)) chave = livres[Math.floor(Math.random() * livres.length)];
         }
       }
-      const worldTable = game.tables.find(t => t.name.toLowerCase().includes("andamento da revolu"));
-      if (worldTable) return worldTable.draw();
+      const [da, db] = chave.split(":").map(Number);
+      const resultado = table.results.find(r => r.range[0] === da * 10 + db);
+      try { await game.settings.set("red-borg-ptbr", "eventosRevolucao", [...usados, chave]); } catch (err) { /* ignorado */ }
 
-      ui.notifications.warn("Tabela 'Andamento da Revolução' não encontrada no compêndio red-borg-ptbr.tabelas.");
+      await ChatMessage.create({
+        speaker: ChatMessage.getSpeaker(),
+        content: `<div class="roll-card"><div class="card-title">REVÉS REVOLUCIONÁRIO — ${chave}</div><div class="roll-row" style="font-size:15px; padding:8px; text-align:left;">${resultado?.text || chave}</div><div style="font-size:12px; opacity:0.8; text-align:center;">Eventos já ocorridos: ${usados.length + 1}${chave === "7:7" ? " — o 7º evento é sempre 7:7" : ""}</div></div>`
+      });
     };
 
     new Dialog({
@@ -1770,15 +1667,15 @@ Hooks.once("ready", async () => {
           <div class="form-group" style="margin-bottom: 12px;">
             <label style="font-weight: bold;">Dado de Andamento da Campanha:</label>
             <select id="rb-dado-revolucao" style="width: 100%; margin-top: 4px;">
-              <option value="1d100">d100 — A Revolução apenas começou</option>
-              <option value="1d20">d20 — Os primeiros confrontos irrompem</option>
-              <option value="1d10" selected>d10 — As barricadas se espalham</option>
-              <option value="1d6">d6 — O regime cambaleia</option>
-              <option value="1d2">d2 — É cada um por si!</option>
+              <option value="1d100">d100 — A revolução apenas começou</option>
+              <option value="1d20">d20 — Houve alguns problemas</option>
+              <option value="1d10" selected>d10 — Estamos sendo massacrados</option>
+              <option value="1d6">d6 — É um desastre</option>
+              <option value="1d2">d2 — É cada um por si</option>
             </select>
           </div>
           <p style="font-size: 13px; opacity: 0.85;">
-            Se o dado cair em <strong>1</strong>, um <strong>Revés Revolucionário (2d6)</strong> é sorteado automaticamente.
+            Se o dado cair em <strong>1</strong>, um evento (dois d6, de 1:1 a 6:6) é sorteado automaticamente. Nenhum evento se repete e o sétimo evento é sempre <strong>7:7</strong>.
           </p>
         </form>
       `,
@@ -1808,6 +1705,14 @@ Hooks.once("ready", async () => {
           label: "Sortear Evento (2d6)",
           callback: async () => {
             await sortearTabelaRev();
+          }
+        },
+        resetar: {
+          icon: '<i class="fas fa-undo"></i>',
+          label: "Zerar Eventos",
+          callback: async () => {
+            await game.settings.set("red-borg-ptbr", "eventosRevolucao", []);
+            ui.notifications.info("Lista de eventos da Revolução zerada.");
           }
         }
       },

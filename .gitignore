@@ -196,3 +196,5 @@ $RECYCLE.BIN/
 packs/**/LOCK
 *.zip
 /subindo-versao.md
+/build-packs.ps1
+/dump_red-borg.txt
